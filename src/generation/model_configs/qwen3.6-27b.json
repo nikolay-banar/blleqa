@@ -1,0 +1,4 @@
+{
+    "name":  "qwen/qwen3.6-27b",
+    "providers": ["alibaba"]
+}
