@@ -37,6 +37,7 @@
 | kimi-k2.5 | voyage3_test_nl_top_100 | 0.1871 | 0.6805 | 0.6552 | 0.4222 | 0.5135 | 0.7937 | 0.9091 | 0.8475 |
 | gemma-4-31b-it | voyage3_test_nl_top_100 | 0.0968 | 0.628 | 0.8 | 0.2667 | 0.4 | 0.7643 | 0.9727 | 0.856 |
 | gemma-4-26b-a4b-it | voyage3_test_nl_top_100 | 0.1226 | 0.6062 | 0.6316 | 0.2667 | 0.375 | 0.7574 | 0.9364 | 0.8374 |
+| muse-glimmer-30b | voyage3_test_nl_top_100 | 0.2387 | 0.6684 | 0.5676 | 0.4667 | 0.5122 | 0.7966 | 0.8545 | 0.8246 |
 | mistral-large | voyage3_test_nl_only_gold | 0.0645 | 0.4833 | 0 | 0 | 0 | 1 | 0.9355 | 0.9667 |
 | ministral-3b | voyage3_test_nl_only_gold | 0.1742 | 0.4523 | 0 | 0 | 0 | 1 | 0.8258 | 0.9046 |
 | ministral-8b | voyage3_test_nl_only_gold | 0 | 0.5 | 0 | 0 | 0 | 1 | 1 | 1 |
@@ -74,6 +75,7 @@
 | kimi-k2.5 | voyage3_test_nl_only_gold | 0.329 | 0.4015 | 0 | 0 | 0 | 1 | 0.671 | 0.8031 |
 | gemma-4-31b-it | voyage3_test_nl_only_gold | 0.2452 | 0.4301 | 0 | 0 | 0 | 1 | 0.7548 | 0.8603 |
 | gemma-4-26b-a4b-it | voyage3_test_nl_only_gold | 0.2516 | 0.428 | 0 | 0 | 0 | 1 | 0.7484 | 0.8561 |
+| muse-glimmer-30b | voyage3_test_nl_only_gold | 0.3677 | 0.3874 | 0 | 0 | 0 | 1 | 0.6323 | 0.7747 |
 | mistral-large | voyage3_test_nl_top_100_plus_gold | 0 | 0.5 | 0 | 0 | 0 | 1 | 1 | 1 |
 | ministral-3b | voyage3_test_nl_top_100_plus_gold | 0.2968 | 0.4129 | 0 | 0 | 0 | 1 | 0.7032 | 0.8258 |
 | ministral-8b | voyage3_test_nl_top_100_plus_gold | 0.0194 | 0.4951 | 0 | 0 | 0 | 1 | 0.9806 | 0.9902 |
@@ -111,3 +113,4 @@
 | kimi-k2.5 | voyage3_test_nl_top_100_plus_gold | 0.1806 | 0.4504 | 0 | 0 | 0 | 1 | 0.8194 | 0.9007 |
 | gemma-4-31b-it | voyage3_test_nl_top_100_plus_gold | 0.0774 | 0.4799 | 0 | 0 | 0 | 1 | 0.9226 | 0.9597 |
 | gemma-4-26b-a4b-it | voyage3_test_nl_top_100_plus_gold | 0.1419 | 0.4618 | 0 | 0 | 0 | 1 | 0.8581 | 0.9236 |
+| muse-glimmer-30b | voyage3_test_nl_top_100_plus_gold | 0.2323 | 0.4343 | 0 | 0 | 0 | 1 | 0.7677 | 0.8686 |
