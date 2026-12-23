@@ -65,6 +65,9 @@ tbody tr:hover>.rank,tbody tr:hover>.name{background:var(--soft)}
 svg{display:block;width:100%;height:420px;touch-action:pan-y}
 svg text{fill:var(--mute);font-size:13px}svg .lab{fill:var(--ink);font-weight:600}
 svg line{stroke:var(--line)}
+svg .front{fill:none;stroke:var(--mute);stroke-width:2;stroke-linejoin:round}
+svg .lab{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.key .dash{width:22px;height:2px;border-radius:0;background:var(--mute);vertical-align:middle}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px;white-space:pre-line;max-width:240px}
 .defs{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 20px;margin:0}
 .defs dt{font-weight:600}dd{margin:0}.defs dd{max-width:72ch}
@@ -80,7 +83,7 @@ footer{padding-block:32px}
 <h1>bLLeQA Leaderboard</h1>
 <p>How well do language models answer Belgian legal questions in Dutch and French, and back their answers with the right articles of law?</p>
 <div class="links">
-<a href="https://openreview.net/forum?id=WBON1oFQ6d" target="_blank" rel="noopener">Paper</a>
+<a href="https://aclanthology.org/2026.knowfm-1.4/" target="_blank" rel="noopener">Paper</a>
 <a href="https://huggingface.co/datasets/clips/bLLeQA" target="_blank" rel="noopener">Dataset</a>
 <a href="https://github.com/nikolay-banar/blleqa" target="_blank" rel="noopener">Code</a>
 </div>
@@ -97,24 +100,49 @@ footer{padding-block:32px}
 </div>
 <p id="note" class="muted"></p>
 <section id="chart" hidden>
-<div class="chead"><div><h2>Quality against cost</h2><p class="muted">Up and to the left is better. Named models are the ones no cheaper or equally priced model beats.</p></div>
-<label for="metric">Quality measure<select id="metric"><option value="acc">Accuracy</option><option value="faith">Faithfulness</option><option value="citf">Citation F1</option></select></label></div>
-<div class="key"><span><i style="background:var(--open)"></i>Open weights</span><span><i style="background:var(--prop);border-radius:2px"></i>Proprietary</span></div>
+<div class="chead"><div><h2>Quality against cost</h2><p class="muted">Up and to the left is better. Models on the Pareto line give the best quality for their price: no other model shown is both as cheap and as good.</p></div>
+<label for="metric">Quality measure<select id="metric"><option value="acc">Correctness</option><option value="faith">Faithfulness</option><option value="citr">Citation recall</option></select></label></div>
+<div class="key"><span><i style="background:var(--open)"></i>Open weights</span><span><i style="background:var(--prop);border-radius:2px"></i>Proprietary</span><span><i class="dash"></i>Pareto line</span></div>
 <svg id="plot" role="img" aria-label="Scatter plot of model quality against generation cost. The table below has the same numbers."></svg>
 <div id="tip" hidden></div>
 </section>
 <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="key"><span>Shading, per column:</span><span>weakest</span><span class="ramp"></span><span>best</span></div>
 <p id="status" class="muted" role="status">Loading results…</p>
+<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. All models were run through its API, which also reported the costs and token counts. Quantization is that of the OpenRouter providers used.</p>
 <h2>What the columns mean</h2>
 <dl id="defs" class="defs"></dl>
 <h2>Cite bLLeQA</h2>
-<pre id="bib">@inproceedings{banar2026blleqa,
-  title={b{LL}e{QA}: Benchmarking {LLM}s for Grounded Legal Question-Answering in French and Dutch},
-  author={Nikolay Banar and Ehsan Lotfi and Jens Van Nooten and Marija Kliocaite and Walter Daelemans},
-  booktitle={4th Workshop on Towards Knowledgeable Foundation Models at ACL 2026},
-  year={2026},
-  url={https://openreview.net/forum?id=WBON1oFQ6d}
+<pre id="bib">@inproceedings{banar-etal-2026-blleqa,
+    title = "b{LL}e{QA}: Benchmarking {LLM}s for Grounded Legal Question-Answering in {F}rench and {D}utch",
+    author = "Banar, Nikolay  and
+      Lotfi, Ehsan  and
+      Van Nooten, Jens  and
+      Kliocaite, Marija  and
+      Daelemans, Walter",
+    editor = "Chen, Canyu  and
+      Zhang, Yuji  and
+      Li, Zoey Sha  and
+      Wang, Zihan  and
+      Wang, Qineng  and
+      Su, Jinyan  and
+      Kargupta, Priyanka  and
+      Marjanovi{\'c}, Sara Vera  and
+      Pan, Jeff Z.  and
+      Bansal, Mohit  and
+      Augenstein, Isabelle  and
+      Han, Jiawei  and
+      Ji, Heng  and
+      Li, Manling",
+    booktitle = "Proceedings of the 4th Workshop on Towards Knowledgeable Foundation Models ({K}now{FM} 2026)",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.knowfm-1.4/",
+    doi = "10.18653/v1/2026.knowfm-1.4",
+    pages = "34--59",
+    ISBN = "979-8-89176-403-3"
 }</pre>
 <button type="button" id="copy">Copy citation</button>
 </main>
@@ -128,7 +156,7 @@ const FILES = ['correctness', 'faithfulness', 'citation', 'refusal', 'cost'];
 const SETUPS = {top_100: 'Top 100 retrieved', top_100_plus_gold: 'Top 100 retrieved + gold', only_gold: 'Gold articles only'};
 const pct = v => (v * 100).toFixed(1), num = v => v.toFixed(2), int = v => v.toLocaleString('en-US'), usd = v => '$' + v.toFixed(2);
 
-// Model: [developer, Hugging Face id]. No id means proprietary. Add new models here; unlisted ones still appear, without a link or type.
+// Model: [developer, Hugging Face id, quantization]. No id means proprietary; no quantization means it is not known for certain. Add new models here; unlisted ones still appear, without a link or type.
 const MODELS = {
   'claude-haiku-4.5': ['Anthropic'],
   'claude-sonnet-4.6': ['Anthropic'],
@@ -137,70 +165,70 @@ const MODELS = {
   'gemini-3-flash': ['Google'],
   'gemini-3.1-flash-lite': ['Google'],
   'gemini-3.1-pro': ['Google'],
-  'gemma-3-12b-it': ['Google', 'google/gemma-3-12b-it'],
-  'gemma-3-27b-it': ['Google', 'google/gemma-3-27b-it'],
-  'gemma-3-4b-it': ['Google', 'google/gemma-3-4b-it'],
-  'gemma-4-26b-a4b-it': ['Google', 'google/gemma-4-26B-A4B-it'],
-  'gemma-4-31b-it': ['Google', 'google/gemma-4-31B-it'],
-  'glm-4.7-flash': ['Z.ai', 'zai-org/GLM-4.7-Flash'],
+  'gemma-3-12b-it': ['Google', 'google/gemma-3-12b-it', 'bf16'],
+  'gemma-3-27b-it': ['Google', 'google/gemma-3-27b-it', 'fp8'],
+  'gemma-3-4b-it': ['Google', 'google/gemma-3-4b-it', 'bf16'],
+  'gemma-4-26b-a4b-it': ['Google', 'google/gemma-4-26B-A4B-it', 'bf16'],
+  'gemma-4-31b-it': ['Google', 'google/gemma-4-31B-it', 'bf16'],
+  'glm-4.7-flash': ['Z.ai', 'zai-org/GLM-4.7-Flash', 'bf16'],
   'glm-4.7': ['Z.ai', 'zai-org/GLM-4.7'],
-  'glm-5': ['Z.ai', 'zai-org/GLM-5'],
+  'glm-5': ['Z.ai', 'zai-org/GLM-5', 'fp8'],
   'gpt-5-mini': ['OpenAI'],
   'gpt-5-nano': ['OpenAI'],
   'gpt-5.4': ['OpenAI'],
   'gpt-oss-120b': ['OpenAI', 'openai/gpt-oss-120b'],
-  'gpt-oss-20b': ['OpenAI', 'openai/gpt-oss-20b'],
-  'kimi-k2-thinking': ['Moonshot AI', 'moonshotai/Kimi-K2-Thinking'],
-  'kimi-k2.5': ['Moonshot AI', 'moonshotai/Kimi-K2.5'],
-  'kimi-k2': ['Moonshot AI', 'moonshotai/Kimi-K2-Instruct-0905'],
-  'llama-3.3-70b-instruct': ['Meta', 'meta-llama/Llama-3.3-70B-Instruct'],
-  'llama-4-maverick': ['Meta', 'meta-llama/Llama-4-Maverick-17B-128E-Instruct'],
-  'llama-4-scout': ['Meta', 'meta-llama/Llama-4-Scout-17B-16E-Instruct'],
+  'gpt-oss-20b': ['OpenAI', 'openai/gpt-oss-20b', 'bf16'],
+  'kimi-k2-thinking': ['Moonshot AI', 'moonshotai/Kimi-K2-Thinking', 'bf16'],
+  'kimi-k2.5': ['Moonshot AI', 'moonshotai/Kimi-K2.5', 'int4'],
+  'kimi-k2': ['Moonshot AI', 'moonshotai/Kimi-K2-Instruct-0905', 'fp8'],
+  'llama-3.3-70b-instruct': ['Meta', 'meta-llama/Llama-3.3-70B-Instruct', 'bf16 / fp16'],
+  'llama-4-maverick': ['Meta', 'meta-llama/Llama-4-Maverick-17B-128E-Instruct', 'fp8'],
+  'llama-4-scout': ['Meta', 'meta-llama/Llama-4-Scout-17B-16E-Instruct', 'fp8'],
   'ministral-14b': ['Mistral AI', 'mistralai/Ministral-3-14B-Instruct-2512'],
   'ministral-3b': ['Mistral AI', 'mistralai/Ministral-3-3B-Instruct-2512'],
   'ministral-8b': ['Mistral AI', 'mistralai/Ministral-3-8B-Instruct-2512'],
   'mistral-large': ['Mistral AI', 'mistralai/Mistral-Large-3-675B-Instruct-2512'],
-  'muse-glimmer-30b': ['Meta', 'meta-models/Muse-Glimmer-30B'],
-  'nemotron-3-super-120b-a12b': ['NVIDIA', 'nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8'],
-  'qwen3-235b-a22b': ['Qwen', 'Qwen/Qwen3-235B-A22B-Instruct-2507'],
-  'qwen3-30b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-30B-A3B-Instruct-2507'],
-  'qwen3-next-80b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-Next-80B-A3B-Instruct'],
-  'qwen3.5-122b-a10b': ['Qwen', 'Qwen/Qwen3.5-122B-A10B'],
+  'muse-glimmer-30b': ['Meta', 'meta-models/Muse-Glimmer-30B', 'bf16'],
+  'nemotron-3-super-120b-a12b': ['NVIDIA', 'nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8', 'bf16'],
+  'qwen3-235b-a22b': ['Qwen', 'Qwen/Qwen3-235B-A22B-Instruct-2507', 'bf16'],
+  'qwen3-30b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-30B-A3B-Instruct-2507', 'bf16'],
+  'qwen3-next-80b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-Next-80B-A3B-Instruct', 'bf16'],
+  'qwen3.5-122b-a10b': ['Qwen', 'Qwen/Qwen3.5-122B-A10B', 'fp8'],
   'qwen3.5-27b': ['Qwen', 'Qwen/Qwen3.5-27B'],
-  'qwen3.5-35b-a3b': ['Qwen', 'Qwen/Qwen3.5-35B-A3B'],
-  'qwen3.5-397b-a17b': ['Qwen', 'Qwen/Qwen3.5-397B-A17B'],
+  'qwen3.5-35b-a3b': ['Qwen', 'Qwen/Qwen3.5-35B-A3B', 'fp8'],
+  'qwen3.5-397b-a17b': ['Qwen', 'Qwen/Qwen3.5-397B-A17B', 'fp8'],
   'qwen3.5-9b': ['Qwen', 'Qwen/Qwen3.5-9B'],
   'qwen3.6-27b': ['Qwen', 'Qwen/Qwen3.6-27B'],
-  'qwen3.6-35b-a3b': ['Qwen', 'Qwen/Qwen3.6-35B-A3B'],
-  'qwen3.8-27b': ['Qwen', 'Qwen/Qwen3.8-27B'],
+  'qwen3.6-35b-a3b': ['Qwen', 'Qwen/Qwen3.6-35B-A3B', 'fp8'],
+  'qwen3.8-27b': ['Qwen', 'Qwen/Qwen3.8-27B', 'bf16'],
   'qwen3.8-flash': ['Qwen'],
 };
 
 // [column in the .md file, label, format, explanation]; the first column of a view is its default ranking.
 const C = {
-  acc: ['BinAccCorrected', 'Accuracy %', pct, 'Share of questions handled correctly: the LLM judge gave the answer at least 4 out of 5. A justified refusal counts as correct and an unjustified one as wrong.'],
+  acc: ['BinAccCorrected', 'Correctness %', pct, 'Share of questions handled correctly: the LLM judge gave the answer at least 4 out of 5. A justified refusal counts as correct and an unjustified one as wrong.'],
   faith: ['RagasFaithCorrected', 'Faithfulness %', pct, 'How far the answer is supported by the articles it cites (RAGAS). A justified refusal counts as 100% and an unjustified one as 0%.'],
-  citf: ['CitF1', 'Citation F1 %', pct, 'Balance of citation precision and recall against the gold articles.'],
+  citr: ['CitRec', 'Citation recall %', pct, 'Share of gold articles that the answer cites.'],
   reff: ['RefF1', 'Refusal F1 %', pct, 'Balance of refusal precision and recall.'],
   cost: ['CostUSD', 'Cost', usd, 'What OpenRouter charged to generate the saved answers for the whole test set, in US dollars. Excludes judge calls and failed attempts. Prices depend on the provider, the date and caching.'],
 };
 const VIEWS = {
-  overview: {label: 'Overview', files: FILES, cols: [C.acc, C.faith, C.citf, C.reff, C.cost]},
+  overview: {label: 'Overview', files: FILES, cols: [C.acc, C.faith, C.citr, C.reff, C.cost]},
   correctness: {label: 'Correctness', cols: [C.acc,
     ['ScoreMeanCorrected', 'Mean score (1–5)', num, 'Average judge score. A justified refusal counts as 5 and an unjustified one as 1.'],
     ['CorrectAnswers', 'Correct answers %', pct, 'Answered, with a judge score of at least 4.'],
     ['NonCorrect', 'Flawed answers %', pct, 'Answered, but with a judge score below 4 or no score.'],
     ['CorrectRefusals', 'Justified refusals %', pct, 'Refused when a gold article was missing from the sources.'],
     ['IncorrectRefusals', 'Unjustified refusals %', pct, 'Refused although all gold articles were in the sources.'],
-    ['BinAcc', 'Accuracy, uncorrected %', pct, 'Accuracy from the raw judge scores, without the refusal rule.'],
+    ['BinAcc', 'Correctness, uncorrected %', pct, 'Correctness from the raw judge scores, without the refusal rule.'],
     ['ScoreMean', 'Mean score, uncorrected', num, 'Average of the raw judge scores, without the refusal rule.'],
     ['Cov', 'Coverage %', pct, 'Share of questions the judge could score.']]},
   faithfulness: {label: 'Faithfulness', cols: [C.faith,
     ['RagasFaith', 'Faithfulness, uncorrected %', pct, 'Faithfulness without the refusal rule.'],
     ['RagasCov', 'Coverage %', pct, 'Share of answers that could be scored.']]},
-  citation: {label: 'Citations', cols: [C.citf,
-    ['CitPr', 'Precision %', pct, 'Share of cited articles that are gold articles.'],
-    ['CitRec', 'Recall %', pct, 'Share of gold articles that were cited.']]},
+  citation: {label: 'Citations', cols: [C.citr,
+    ['CitPr', 'Citation precision %', pct, 'Share of cited articles that are gold articles.'],
+    ['CitF1', 'Citation F1 %', pct, 'Balance of citation precision and recall.']]},
   refusal: {label: 'Refusals', cols: [C.reff,
     ['RefPr', 'Refusal precision %', pct, 'Share of refusals that were justified.'],
     ['RefRec', 'Refusal recall %', pct, 'Share of questions with missing gold articles that the model refused.'],
@@ -209,7 +237,7 @@ const VIEWS = {
     ['NonRefRPr', 'Answering precision %', pct, 'Share of answered questions that should have been answered.'],
     ['NonRefRRec', 'Answering recall %', pct, 'Share of answerable questions that were answered.'],
     ['NonRefRF1', 'Answering F1 %', pct, 'Balance of answering precision and recall.']]},
-  cost: {label: 'Quality vs. cost', files: ['correctness', 'faithfulness', 'citation', 'cost'], cols: [C.acc, C.cost, C.faith, C.citf,
+  cost: {label: 'Quality vs. cost', files: ['correctness', 'faithfulness', 'citation', 'cost'], cols: [C.acc, C.cost, C.faith, C.citr,
     ['InputTokens', 'Input tokens', int, 'Prompt tokens over the whole test set, sources included.'],
     ['OutputTokens', 'Output tokens', int, 'Generated tokens as reported by the provider.'],
     ['ReasoningTokens', 'Reasoning tokens', int, 'Thinking tokens as reported by the provider. Providers count these differently.'],
@@ -312,7 +340,7 @@ async function draw() {
     name.scope = 'row';
     if (info?.[1]) { const a = el('a', r.Model); a.href = 'https://huggingface.co/' + info[1]; a.target = '_blank'; a.rel = 'noopener'; name.append(a); }
     else name.append(r.Model);
-    if (info) name.append(el('small', info[0] + (info[1] ? ' · open' : ' · proprietary')));
+    if (info) name.append(el('small', info[0] + (info[1] ? ' · open' : ' · proprietary') + (info[2] ? ' · ' + info[2] : '')));
     line.append(place, name);
     for (const [id, , fmt] of cols) {
       const ok = Number.isFinite(r[id]), td = el('td', ok ? fmt(r[id]) : '–', id === key ? 'sorted' : ''), s = ok ? shade(id, r[id]) : null;
@@ -323,7 +351,7 @@ async function draw() {
   }));
   $('wrap').hidden = !every.length;
   $('chart').hidden = state.view !== 'cost' || !every.length;
-  $('defs').replaceChildren(...cols.flatMap(c => [el('dt', c[1]), el('dd', c[3])]));
+  $('defs').replaceChildren(el('dt', 'Model'), el('dd', 'Developer, open or proprietary, and the number format (quantization) the model was served in, such as bf16, fp8 or int4. The format is left out where the provider did not make it clear.'), ...cols.flatMap(c => [el('dt', c[1]), el('dd', c[3])]));
   $('note').textContent = state.view === 'refusal' && hasGold
     ? 'With these sources every gold article is present, so a refusal is never justified. Only the refusal rate and answering recall are informative here.'
     : {top_100: 'The model gets the 100 articles found by the retriever. Some gold articles may be missing, and then it should refuse.',
@@ -358,15 +386,17 @@ function plot() {
   add('text', {x: L + (W - L - R) / 2, y: H - 6, 'text-anchor': 'middle'}, W < 500 ? 'Cost for 155 questions (log scale)' : 'Cost of generating all 155 answers, US dollars (log scale)');
   add('text', {x: L, y: 11}, label);
   points = shown.map(r => ({r, x: X(r.CostUSD), y: Y(r[id] * 100), text: `${r.Model}\n${label.replace(' %', '')}: ${pct(r[id])}%\nCost: ${usd(r.CostUSD)}`}));
+  const front = points.filter(p => !points.some(o => o !== p && o.r.CostUSD <= p.r.CostUSD && o.r[id] >= p.r[id] && (o.r.CostUSD < p.r.CostUSD || o.r[id] > p.r[id]))).sort((a, b) => b.r[id] - a.r[id]);
+  // Stepped, because between two models the best you can get is still the cheaper one.
+  if (front.length > 1) add('path', {class: 'front', d: [...front].reverse().map((p, i) => i ? `H${p.x}V${p.y}` : `M${p.x} ${p.y}`).join('')});
   for (const p of points) typeOf(p.r.Model) === 'prop'
     ? add('rect', {x: p.x - 5.5, y: p.y - 5.5, width: 11, height: 11, rx: 2, fill: 'var(--prop)', stroke: 'var(--bg)', 'stroke-width': 2})
     : add('circle', {cx: p.x, cy: p.y, r: 6, fill: 'var(--open)', stroke: 'var(--bg)', 'stroke-width': 2});
-  // Name the best model at each price, wherever the label fits without covering anything.
+  // Name the best model at each price, above and to the left, where no model or line can be.
   const boxes = points.map(p => [p.x - 6, p.y - 6, p.x + 6, p.y + 6]);
-  const front = points.filter(p => !points.some(o => o !== p && o.r.CostUSD <= p.r.CostUSD && o.r[id] >= p.r[id] && (o.r.CostUSD < p.r.CostUSD || o.r[id] > p.r[id]))).sort((a, b) => b.r[id] - a.r[id]);
   for (const p of front) {
     const t = add('text', {class: 'lab'}, p.r.Model), w = t.getComputedTextLength();
-    const spot = [[p.x - w - 10, p.y + 4], [p.x - w / 2, p.y - 12], [p.x + 10, p.y + 4], [p.x - w, p.y - 12], [p.x, p.y - 12], [p.x - w / 2, p.y + 21]].find(([x, y]) =>
+    const spot = [[p.x - w + 6, p.y - 12], [p.x - w - 10, p.y - 4], [p.x - w / 2, p.y - 12], [p.x - 6, p.y - 12]].find(([x, y]) =>
       x > L && x + w < W - 4 && y > T + 8 && y < H - B && !boxes.some(b => x < b[2] + 2 && x + w > b[0] - 2 && y - 12 < b[3] && y + 4 > b[1]));
     if (!spot) { t.remove(); continue; }
     t.setAttribute('x', spot[0]); t.setAttribute('y', spot[1]);
