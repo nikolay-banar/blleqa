@@ -6,43 +6,77 @@
 <title>bLLeQA Leaderboard</title>
 <meta name="description" content="Benchmark results for LLMs on grounded Belgian legal question answering in Dutch and French.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#1b1d23,#eceef2);--mute:light-dark(#5b6070,#a5abba);--line:light-dark(#dfe1e8,#333744);--soft:light-dark(#f4f5f8,#1f222a);--accent:light-dark(#a3182f,#ff8d9d);--bar:light-dark(#f6d9de,#57242e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--mute:light-dark(#5f6470,#a6a9b1);--line:light-dark(#e2e5ea,#363a42);--soft:light-dark(#f4f7fb,#22262d);--link:light-dark(#1b64be,#6aabf1);--heat:light-dark(#519ced,#2370cd);--open:light-dark(#257de0,#338ced);--prop:light-dark(#f47230,#e76624)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,header,footer{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
-header{padding-top:32px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
-h2{font-size:20px;margin:32px 0 8px}
+.in{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:#0f3a75;color:#fff;padding-block:32px 28px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:22px;margin:36px 0 10px}
 p{max-width:72ch;margin:0 0 12px}
-a{color:var(--accent)}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px}
-.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:16px 0}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}
+a{color:var(--link)}
+header p{font-size:18px;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{color:#fff;border:1px solid #ffffff80;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:600}
+.links a:hover{background:#fff;color:#0f3a75}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0}
+.facts div{display:flex;flex-direction:column-reverse}
+.facts dt{font-size:14px;font-weight:400;color:#d3e2f7}
+.facts dd{font-size:30px;line-height:1.1;font-weight:700}
 button,select,input{font:inherit;color:inherit;min-height:44px}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}
-.tabs button[aria-pressed=true]{border-color:var(--accent);font-weight:650}
-label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-select,input{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+button{cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;color:var(--mute)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{border-color:var(--open);color:var(--ink);font-weight:650}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--soft);border-radius:12px;padding:16px;margin:16px 0}
+label,.field{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;padding:0 14px;font-size:16px;color:var(--ink);min-height:42px}
+.seg button[aria-pressed=true]{background:#1b64be;color:#fff;font-weight:600}
+:focus-visible{outline:2px solid var(--open);outline-offset:2px}
+.seg button:focus-visible,thead button:focus-visible{outline-offset:-3px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--line)}
+td,tbody th{white-space:nowrap}
 tbody tr:last-child>*{border-bottom:0}
-thead th{background:var(--soft);padding:0}
-thead button{width:100%;background:none;border:0;padding:8px 12px;text-align:inherit;font-weight:600;cursor:pointer}
-th:first-child,td:first-child{text-align:left}
-tbody th{font-weight:500}
-td.main{font-weight:650;background:linear-gradient(to right,var(--bar) var(--w),transparent var(--w))}
-#note,#status,footer{color:var(--mute);font-size:15px}
-#status{margin:10px 0}
-dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;margin:0}
-dt{font-weight:600}dd{margin:0;max-width:72ch}
+thead th{background:var(--soft);padding:0;vertical-align:bottom}
+thead button{width:100%;background:none;border:0;padding:10px 14px;text-align:inherit;font-size:14px;line-height:1.25;font-weight:650}
+thead button:hover{color:var(--link)}
+.rank{width:56px;text-align:center;color:var(--mute)}
+thead .rank{padding:10px 6px;font-size:14px;font-weight:650}
+.medal{font-size:20px;line-height:1}
+.name{text-align:left;font-weight:600}
+.name small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.name a{color:inherit;text-decoration:none}.name a:hover{color:var(--link);text-decoration:underline}
+.sorted{font-weight:700}
+tbody tr:hover>.rank,tbody tr:hover>.name{background:var(--soft)}
+.muted,footer{color:var(--mute);font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mute);margin:10px 0}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.key .ramp{width:72px;height:12px;border-radius:3px;background:linear-gradient(to right,color-mix(in srgb,var(--heat) 3%,transparent),color-mix(in srgb,var(--heat) 70%,transparent))}
+#chart{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;position:relative}
+#chart h2{margin:0 0 4px}
+.chead{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end}
+svg{display:block;width:100%;height:420px;touch-action:pan-y}
+svg text{fill:var(--mute);font-size:13px}svg .lab{fill:var(--ink);font-weight:600}
+svg line{stroke:var(--line)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px;white-space:pre-line;max-width:240px}
+.defs{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 20px;margin:0}
+.defs dt{font-weight:600}dd{margin:0}.defs dd{max-width:72ch}
+pre{background:var(--soft);border-radius:12px;padding:16px;overflow-x:auto;font-size:13.5px;margin:0 0 10px}
+#copy{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 16px}
 footer{padding-block:32px}
-@media(max-width:600px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}th,td,thead button{padding-inline:8px}thead th{padding:0}}
+@media(max-width:600px){.defs{grid-template-columns:1fr}.defs dd{margin-bottom:8px}th,td,thead button{padding-inline:9px}thead th{padding:0}.rank{width:40px}svg{height:340px}}
 </style>
 </head>
 <body>
-<header>
+<header><div class="in top">
+<div>
 <h1>bLLeQA Leaderboard</h1>
 <p>How well do language models answer Belgian legal questions in Dutch and French, and back their answers with the right articles of law?</p>
 <div class="links">
@@ -50,21 +84,41 @@ footer{padding-block:32px}
 <a href="https://huggingface.co/datasets/clips/bLLeQA" target="_blank" rel="noopener">Dataset</a>
 <a href="https://github.com/nikolay-banar/blleqa" target="_blank" rel="noopener">Code</a>
 </div>
-</header>
-<main>
+</div>
+<dl class="facts"><div><dt>models</dt><dd id="nmodels">–</dd></div><div><dt>test questions</dt><dd>155</dd></div><div><dt>languages</dt><dd>2</dd></div></dl>
+</div></header>
+<main class="in">
 <div class="tabs" id="tabs" role="group" aria-label="Metric"></div>
 <div class="controls">
-<label for="lang">Language<select id="lang"><option value="nl">Dutch</option><option value="fr">French</option></select></label>
+<div class="field"><span id="langl">Language</span><div class="seg" id="lang" role="group" aria-labelledby="langl"><button type="button" data-v="nl" aria-pressed="true">Dutch</button><button type="button" data-v="fr" aria-pressed="false">French</button></div></div>
+<div class="field"><span id="typel">Model type</span><div class="seg" id="type" role="group" aria-labelledby="typel"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="open" aria-pressed="false">Open</button><button type="button" data-v="prop" aria-pressed="false">Proprietary</button></div></div>
 <label for="setup">Sources given to the model<select id="setup"></select></label>
 <label for="search">Find a model<input id="search" type="search" placeholder="e.g. qwen" autocomplete="off"></label>
 </div>
-<p id="note"></p>
+<p id="note" class="muted"></p>
+<section id="chart" hidden>
+<div class="chead"><div><h2>Quality against cost</h2><p class="muted">Up and to the left is better. Named models are the ones no cheaper or equally priced model beats.</p></div>
+<label for="metric">Quality measure<select id="metric"><option value="acc">Accuracy</option><option value="faith">Faithfulness</option><option value="citf">Citation F1</option></select></label></div>
+<div class="key"><span><i style="background:var(--open)"></i>Open weights</span><span><i style="background:var(--prop);border-radius:2px"></i>Proprietary</span></div>
+<svg id="plot" role="img" aria-label="Scatter plot of model quality against generation cost. The table below has the same numbers."></svg>
+<div id="tip" hidden></div>
+</section>
 <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<p id="status" role="status">Loading results…</p>
+<div class="key"><span>Shading, per column:</span><span>weakest</span><span class="ramp"></span><span>best</span></div>
+<p id="status" class="muted" role="status">Loading results…</p>
 <h2>What the columns mean</h2>
-<dl id="defs"></dl>
+<dl id="defs" class="defs"></dl>
+<h2>Cite bLLeQA</h2>
+<pre id="bib">@inproceedings{banar2026blleqa,
+  title={b{LL}e{QA}: Benchmarking {LLM}s for Grounded Legal Question-Answering in French and Dutch},
+  author={Nikolay Banar and Ehsan Lotfi and Jens Van Nooten and Marija Kliocaite and Walter Daelemans},
+  booktitle={4th Workshop on Towards Knowledgeable Foundation Models at ACL 2026},
+  year={2026},
+  url={https://openreview.net/forum?id=WBON1oFQ6d}
+}</pre>
+<button type="button" id="copy">Copy citation</button>
 </main>
-<footer>Read from <a href="https://github.com/nikolay-banar/blleqa/tree/main/outputs/results_summary" target="_blank" rel="noopener">the result tables on GitHub</a>. New results can take about five minutes to appear.</footer>
+<footer class="in">Read from <a href="https://github.com/nikolay-banar/blleqa/tree/main/outputs/results_summary" target="_blank" rel="noopener">the result tables on GitHub</a>. New results can take about five minutes to appear.</footer>
 <script>
 {
 // The override is limited to localhost so that a link cannot make the public page show other data.
@@ -73,6 +127,54 @@ const BASE = local || 'https://raw.githubusercontent.com/nikolay-banar/blleqa/ma
 const FILES = ['correctness', 'faithfulness', 'citation', 'refusal', 'cost'];
 const SETUPS = {top_100: 'Top 100 retrieved', top_100_plus_gold: 'Top 100 retrieved + gold', only_gold: 'Gold articles only'};
 const pct = v => (v * 100).toFixed(1), num = v => v.toFixed(2), int = v => v.toLocaleString('en-US'), usd = v => '$' + v.toFixed(2);
+
+// Model: [developer, Hugging Face id]. No id means proprietary. Add new models here; unlisted ones still appear, without a link or type.
+const MODELS = {
+  'claude-haiku-4.5': ['Anthropic'],
+  'claude-sonnet-4.6': ['Anthropic'],
+  'deepseek-v3.2': ['DeepSeek', 'deepseek-ai/DeepSeek-V3.2'],
+  'gemini-2.5-flash': ['Google'],
+  'gemini-3-flash': ['Google'],
+  'gemini-3.1-flash-lite': ['Google'],
+  'gemini-3.1-pro': ['Google'],
+  'gemma-3-12b-it': ['Google', 'google/gemma-3-12b-it'],
+  'gemma-3-27b-it': ['Google', 'google/gemma-3-27b-it'],
+  'gemma-3-4b-it': ['Google', 'google/gemma-3-4b-it'],
+  'gemma-4-26b-a4b-it': ['Google', 'google/gemma-4-26B-A4B-it'],
+  'gemma-4-31b-it': ['Google', 'google/gemma-4-31B-it'],
+  'glm-4.7-flash': ['Z.ai', 'zai-org/GLM-4.7-Flash'],
+  'glm-4.7': ['Z.ai', 'zai-org/GLM-4.7'],
+  'glm-5': ['Z.ai', 'zai-org/GLM-5'],
+  'gpt-5-mini': ['OpenAI'],
+  'gpt-5-nano': ['OpenAI'],
+  'gpt-5.4': ['OpenAI'],
+  'gpt-oss-120b': ['OpenAI', 'openai/gpt-oss-120b'],
+  'gpt-oss-20b': ['OpenAI', 'openai/gpt-oss-20b'],
+  'kimi-k2-thinking': ['Moonshot AI', 'moonshotai/Kimi-K2-Thinking'],
+  'kimi-k2.5': ['Moonshot AI', 'moonshotai/Kimi-K2.5'],
+  'kimi-k2': ['Moonshot AI', 'moonshotai/Kimi-K2-Instruct-0905'],
+  'llama-3.3-70b-instruct': ['Meta', 'meta-llama/Llama-3.3-70B-Instruct'],
+  'llama-4-maverick': ['Meta', 'meta-llama/Llama-4-Maverick-17B-128E-Instruct'],
+  'llama-4-scout': ['Meta', 'meta-llama/Llama-4-Scout-17B-16E-Instruct'],
+  'ministral-14b': ['Mistral AI', 'mistralai/Ministral-3-14B-Instruct-2512'],
+  'ministral-3b': ['Mistral AI', 'mistralai/Ministral-3-3B-Instruct-2512'],
+  'ministral-8b': ['Mistral AI', 'mistralai/Ministral-3-8B-Instruct-2512'],
+  'mistral-large': ['Mistral AI', 'mistralai/Mistral-Large-3-675B-Instruct-2512'],
+  'muse-glimmer-30b': ['Meta', 'meta-models/Muse-Glimmer-30B'],
+  'nemotron-3-super-120b-a12b': ['NVIDIA', 'nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8'],
+  'qwen3-235b-a22b': ['Qwen', 'Qwen/Qwen3-235B-A22B-Instruct-2507'],
+  'qwen3-30b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-30B-A3B-Instruct-2507'],
+  'qwen3-next-80b-a3b-instruct': ['Qwen', 'Qwen/Qwen3-Next-80B-A3B-Instruct'],
+  'qwen3.5-122b-a10b': ['Qwen', 'Qwen/Qwen3.5-122B-A10B'],
+  'qwen3.5-27b': ['Qwen', 'Qwen/Qwen3.5-27B'],
+  'qwen3.5-35b-a3b': ['Qwen', 'Qwen/Qwen3.5-35B-A3B'],
+  'qwen3.5-397b-a17b': ['Qwen', 'Qwen/Qwen3.5-397B-A17B'],
+  'qwen3.5-9b': ['Qwen', 'Qwen/Qwen3.5-9B'],
+  'qwen3.6-27b': ['Qwen', 'Qwen/Qwen3.6-27B'],
+  'qwen3.6-35b-a3b': ['Qwen', 'Qwen/Qwen3.6-35B-A3B'],
+  'qwen3.8-27b': ['Qwen', 'Qwen/Qwen3.8-27B'],
+  'qwen3.8-flash': ['Qwen'],
+};
 
 // [column in the .md file, label, format, explanation]; the first column of a view is its default ranking.
 const C = {
@@ -107,7 +209,7 @@ const VIEWS = {
     ['NonRefRPr', 'Answering precision %', pct, 'Share of answered questions that should have been answered.'],
     ['NonRefRRec', 'Answering recall %', pct, 'Share of answerable questions that were answered.'],
     ['NonRefRF1', 'Answering F1 %', pct, 'Balance of answering precision and recall.']]},
-  cost: {label: 'Cost', cols: [C.cost,
+  cost: {label: 'Quality vs. cost', files: ['correctness', 'faithfulness', 'citation', 'cost'], cols: [C.acc, C.cost, C.faith, C.citf,
     ['InputTokens', 'Input tokens', int, 'Prompt tokens over the whole test set, sources included.'],
     ['OutputTokens', 'Output tokens', int, 'Generated tokens as reported by the provider.'],
     ['ReasoningTokens', 'Reasoning tokens', int, 'Thinking tokens as reported by the provider. Providers count these differently.'],
@@ -118,7 +220,10 @@ const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const setupKey = s => s.replace(/^.*?_test_(nl|fr)_/, '');
 const cache = {};
-const state = {view: 'overview', sort: null, desc: true};
+const state = {view: 'overview', sort: null, desc: true, lang: 'nl', type: ''};
+const LOWER = ['CostUSD', 'NonCorrect', 'IncorrectRefusals'];   // lower is better
+const PLAIN = ['RefRate', 'InputTokens', 'OutputTokens', 'ReasoningTokens', 'Answers', 'Cov', 'RagasCov'];   // neither is better: no shading
+const typeOf = m => !MODELS[m] ? null : MODELS[m][1] ? 'open' : 'prop';
 
 function parse(md) {
   const lines = md.split('\n').filter(l => l.trim().startsWith('|'))
@@ -137,10 +242,10 @@ function load(file, lang) {
     .catch(e => { delete cache[name]; return {error: `${name} could not be loaded (${e.message}).`}; });
 }
 
-let run = 0;
+let run = 0, points = [];
 async function draw() {
-  const mine = ++run, view = VIEWS[state.view], lang = $('lang').value;
-  const loaded = await Promise.all((view.files || [state.view]).map(f => load(f, lang)));
+  const mine = ++run, view = VIEWS[state.view];
+  const loaded = await Promise.all((view.files || [state.view]).map(f => load(f, state.lang)));
   if (mine !== run) return;   // a newer selection has replaced this one
   const errors = loaded.filter(l => l.error).map(l => l.error);
   const all = loaded.flatMap(l => l.rows || []);
@@ -158,11 +263,23 @@ async function draw() {
   const models = {};
   for (const r of all) if (r.Setup === setup) Object.assign(models[r.Model] ??= {}, r);
   // Models whose values are all nan have not been evaluated yet.
-  let rows = Object.values(models).filter(r => cols.some(c => c !== C.cost && Number.isFinite(r[c[0]])) || (state.view === 'cost' && Number.isFinite(r.CostUSD)));
-  const total = rows.length, q = $('search').value.trim().toLowerCase();
-  rows = rows.filter(r => r.Model.toLowerCase().includes(q));
+  const every = Object.values(models).filter(r => cols.some(c => (state.view === 'cost' || c !== C.cost) && Number.isFinite(r[c[0]])));
+  const q = $('search').value.trim().toLowerCase();
+  const rows = every.filter(r => r.Model.toLowerCase().includes(q) && (!state.type || typeOf(r.Model) === state.type));
 
-  const key = state.sort === 'Model' || cols.some(c => c[0] === state.sort) ? state.sort : cols[0][0];
+  // Rank and shading use every model, so filtering does not change them.
+  const main = cols[0][0], better = (id, a, b) => LOWER.includes(id) ? a < b : a > b;
+  const rank = r => Number.isFinite(r[main]) ? 1 + every.filter(o => better(main, o[main], r[main])).length : null;
+  const range = Object.fromEntries(cols.map(([id]) => { const v = every.map(r => r[id]).filter(Number.isFinite); return [id, [Math.min(...v), Math.max(...v)]]; }));
+  const shade = (id, v) => {
+    const [lo, hi] = range[id];
+    if (PLAIN.includes(id) || hi === lo) return null;
+    // Costs span two orders of magnitude, so they are compared on a log scale.
+    const f = id === 'CostUSD' ? Math.log : Number, t = (f(v) - f(lo)) / (f(hi) - f(lo));
+    return 3 + 67 * (LOWER.includes(id) ? 1 - t : t) ** 2;   // squared, so the leaders stand out
+  };
+
+  const key = state.sort === 'Model' || cols.some(c => c[0] === state.sort) ? state.sort : main;
   rows.sort((a, b) => {
     if (key === 'Model') return a.Model.localeCompare(b.Model) * (state.desc ? -1 : 1);
     const x = a[key], y = b[key], fx = Number.isFinite(x), fy = Number.isFinite(y);
@@ -170,53 +287,126 @@ async function draw() {
     return (state.desc ? y - x : x - y) || a.Model.localeCompare(b.Model);
   });
 
-  const tr = el('tr');
+  const tr = el('tr'), rh = el('th', 'Rank', 'rank');
+  rh.scope = 'col'; rh.title = 'Rank by ' + cols[0][1]; tr.append(rh);
   for (const [id, label, , help] of [['Model', 'Model'], ...cols]) {
-    const th = el('th'), on = id === key, b = el('button', label + (on ? (state.desc ? ' ↓' : ' ↑') : ''));
-    th.scope = 'col';
-    if (on) th.ariaSort = state.desc ? 'descending' : 'ascending';
+    const on = id === key, th = el('th', null, id === 'Model' ? 'name' : ''), b = el('button', label + (on ? (state.desc ? ' ↓' : ' ↑') : ''));
+    th.scope = 'col'; b.type = 'button';
+    if (on) th.setAttribute('aria-sort', state.desc ? 'descending' : 'ascending');
     if (help) b.title = help;
     b.dataset.sort = id;
     b.onclick = () => {
-      state.desc = on ? !state.desc : id !== 'Model';
+      state.desc = on ? !state.desc : id !== 'Model' && !LOWER.includes(id);   // best first
       state.sort = id;
       draw().then(() => document.querySelector(`[data-sort="${id}"]`)?.focus());
     };
     th.append(b); tr.append(th);
   }
   $('head').replaceChildren(tr);
-  const max = Math.max(...rows.map(r => r[key]).filter(Number.isFinite), 0);
   $('body').replaceChildren(...rows.map(r => {
-    const line = el('tr'), name = el('th', r.Model);
-    name.scope = 'row'; line.append(name);
+    const line = el('tr'), n = rank(r), name = el('th', null, 'name'), info = MODELS[r.Model];
+    const place = el('td', null, 'rank'), medal = ['🥇', '🥈', '🥉'][n - 1];
+    const mark = el('span', medal || n || '–', medal ? 'medal' : '');
+    if (medal) { mark.setAttribute('role', 'img'); mark.setAttribute('aria-label', n); }
+    place.append(mark);
+    name.scope = 'row';
+    if (info?.[1]) { const a = el('a', r.Model); a.href = 'https://huggingface.co/' + info[1]; a.target = '_blank'; a.rel = 'noopener'; name.append(a); }
+    else name.append(r.Model);
+    if (info) name.append(el('small', info[0] + (info[1] ? ' · open' : ' · proprietary')));
+    line.append(place, name);
     for (const [id, , fmt] of cols) {
-      const ok = Number.isFinite(r[id]), td = el('td', ok ? fmt(r[id]) : '–', id === key ? 'main' : '');
-      if (id === key) td.style.setProperty('--w', (ok && max ? r[id] / (fmt === pct ? 1 : max) * 100 : 0) + '%');
+      const ok = Number.isFinite(r[id]), td = el('td', ok ? fmt(r[id]) : '–', id === key ? 'sorted' : ''), s = ok ? shade(id, r[id]) : null;
+      if (s != null) td.style.background = `color-mix(in srgb, var(--heat) ${s.toFixed(0)}%, transparent)`;
       line.append(td);
     }
     return line;
   }));
-  $('wrap').hidden = !total;
+  $('wrap').hidden = !every.length;
+  $('chart').hidden = state.view !== 'cost' || !every.length;
   $('defs').replaceChildren(...cols.flatMap(c => [el('dt', c[1]), el('dd', c[3])]));
   $('note').textContent = state.view === 'refusal' && hasGold
     ? 'With these sources every gold article is present, so a refusal is never justified. Only the refusal rate and answering recall are informative here.'
     : {top_100: 'The model gets the 100 articles found by the retriever. Some gold articles may be missing, and then it should refuse.',
        top_100_plus_gold: 'The model gets the 100 retrieved articles plus any gold articles the retriever missed.',
        only_gold: 'The model gets only the gold articles, as if retrieval were perfect.'}[setup] || '';
-  $('status').textContent = [`${rows.length} of ${total} models shown. “–” means not evaluated yet.`, ...errors].join(' ');
+  $('status').textContent = [`${rows.length} of ${every.length} models shown, ranked by ${cols[0][1].replace(' %', '').replace(/^./, c => c.toLowerCase())}. “–” means not evaluated yet.`, ...errors].join(' ');
+  state.rows = rows; state.every = every;
+  plot();
 }
 
+function plot() {
+  const svg = $('plot'), W = svg.clientWidth, H = svg.clientHeight;
+  $('tip').hidden = true;
+  if ($('chart').hidden || !W) return;
+  const [id, label] = C[$('metric').value];
+  const usable = r => r.CostUSD > 0 && Number.isFinite(r[id]);
+  const base = state.every.filter(usable), shown = state.rows.filter(usable);
+  const add = (tag, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  svg.replaceChildren(); points = [];
+  if (!base.length) return;
+  const L = 44, R = 20, T = 16, B = 48, cost = base.map(r => r.CostUSD), qual = base.map(r => r[id] * 100);
+  const x0 = Math.log(Math.min(...cost) * .8), x1 = Math.log(Math.max(...cost) * 1.25);
+  const y0 = Math.max(0, Math.floor((Math.min(...qual) - 2) / 10) * 10), y1 = Math.min(100, Math.ceil((Math.max(...qual) + 2) / 10) * 10);
+  const X = v => L + (Math.log(v) - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
+  for (let v = y0; v <= y1; v += 10) { add('line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v)}); add('text', {x: L - 8, y: Y(v) + 4, 'text-anchor': 'end'}, v); }
+  let last = -99;
+  for (let e = -3; e < 4; e++) for (const m of [1, 2, 5]) {
+    const v = m * 10 ** e, x = X(v);
+    if (Math.log(v) < x0 || Math.log(v) > x1 || x - last < 44) continue;
+    last = x; add('text', {x, y: H - B + 20, 'text-anchor': 'middle'}, '$' + (v < 1 ? v.toFixed(2) : v));
+  }
+  add('text', {x: L + (W - L - R) / 2, y: H - 6, 'text-anchor': 'middle'}, W < 500 ? 'Cost for 155 questions (log scale)' : 'Cost of generating all 155 answers, US dollars (log scale)');
+  add('text', {x: L, y: 11}, label);
+  points = shown.map(r => ({r, x: X(r.CostUSD), y: Y(r[id] * 100), text: `${r.Model}\n${label.replace(' %', '')}: ${pct(r[id])}%\nCost: ${usd(r.CostUSD)}`}));
+  for (const p of points) typeOf(p.r.Model) === 'prop'
+    ? add('rect', {x: p.x - 5.5, y: p.y - 5.5, width: 11, height: 11, rx: 2, fill: 'var(--prop)', stroke: 'var(--bg)', 'stroke-width': 2})
+    : add('circle', {cx: p.x, cy: p.y, r: 6, fill: 'var(--open)', stroke: 'var(--bg)', 'stroke-width': 2});
+  // Name the best model at each price, wherever the label fits without covering anything.
+  const boxes = points.map(p => [p.x - 6, p.y - 6, p.x + 6, p.y + 6]);
+  const front = points.filter(p => !points.some(o => o !== p && o.r.CostUSD <= p.r.CostUSD && o.r[id] >= p.r[id] && (o.r.CostUSD < p.r.CostUSD || o.r[id] > p.r[id]))).sort((a, b) => b.r[id] - a.r[id]);
+  for (const p of front) {
+    const t = add('text', {class: 'lab'}, p.r.Model), w = t.getComputedTextLength();
+    const spot = [[p.x - w - 10, p.y + 4], [p.x - w / 2, p.y - 12], [p.x + 10, p.y + 4], [p.x - w, p.y - 12], [p.x, p.y - 12], [p.x - w / 2, p.y + 21]].find(([x, y]) =>
+      x > L && x + w < W - 4 && y > T + 8 && y < H - B && !boxes.some(b => x < b[2] + 2 && x + w > b[0] - 2 && y - 12 < b[3] && y + 4 > b[1]));
+    if (!spot) { t.remove(); continue; }
+    t.setAttribute('x', spot[0]); t.setAttribute('y', spot[1]);
+    boxes.push([spot[0], spot[1] - 12, spot[0] + w, spot[1] + 4]);
+  }
+}
+$('plot').onpointermove = $('plot').onpointerdown = e => {
+  const box = $('plot').getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, tip = $('tip');
+  const dist = p => Math.hypot(p.x - x, p.y - y), near = points.reduce((a, b) => !a || dist(b) < dist(a) ? b : a, null);
+  tip.hidden = !near || dist(near) > 28;
+  if (tip.hidden) return;
+  tip.textContent = near.text;
+  const left = $('plot').offsetLeft + near.x, wide = $('chart').clientWidth;
+  tip.style.left = Math.max(4, Math.min(left + 14, wide - tip.offsetWidth - 4)) + 'px';
+  tip.style.top = Math.max(4, $('plot').offsetTop + near.y - tip.offsetHeight - 12) + 'px';
+};
+$('plot').onpointerleave = () => { $('tip').hidden = true; };
+const resize = new ResizeObserver(plot);
+resize.observe($('plot'));
+
+const press = (group, b) => { for (const x of group.children) x.setAttribute('aria-pressed', x === b); };
 for (const [id, v] of Object.entries(VIEWS)) {
   const b = el('button', v.label);
   b.type = 'button'; b.setAttribute('aria-pressed', id === state.view);
-  b.onclick = () => {
-    for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
-    state.view = id; state.sort = null; state.desc = id !== 'cost'; draw();   // cheapest first
-  };
+  b.onclick = () => { press($('tabs'), b); state.view = id; state.sort = null; state.desc = true; draw(); };
   $('tabs').append(b);
 }
-$('lang').onchange = $('setup').onchange = $('search').oninput = draw;
+for (const id of ['lang', 'type']) for (const b of $(id).children) b.onclick = () => { press($(id), b); state[id] = b.dataset.v; draw(); };
+$('setup').onchange = $('search').oninput = draw;
+$('metric').onchange = plot;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('bib').textContent); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('bib')); $('copy').textContent = 'Selected, press Ctrl/Cmd+C'; }
+  setTimeout(() => { $('copy').textContent = 'Copy citation'; }, 2500);
+};
 draw();
+Promise.all(FILES.flatMap(f => ['nl', 'fr'].map(l => load(f, l)))).then(all => {
+  const names = new Set(all.flatMap(t => t.rows || []).filter(r => Object.entries(r).some(([k, v]) => k !== 'Model' && k !== 'Setup' && Number.isFinite(v))).map(r => r.Model));
+  $('nmodels').textContent = names.size || '–';
+});
 }
 </script>
 </body>
