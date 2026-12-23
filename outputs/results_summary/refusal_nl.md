@@ -1,6 +1,7 @@
 | Model | Setup | RefRate | F1-macro | RefPr | RefRec | RefF1 | NonRefRPr | NonRefRRec | NonRefRF1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 0.2323 | 0.4343 | 0 | 0 | 0 | 1 | 0.7677 | 0.8686 |
+| claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 0.2839 | 0.4173 | 0 | 0 | 0 | 1 | 0.7161 | 0.8346 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 0.1161 | 0.4692 | 0 | 0 | 0 | 1 | 0.8839 | 0.9384 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 0.1742 | 0.4523 | 0 | 0 | 0 | 1 | 0.8258 | 0.9046 |
@@ -44,6 +45,7 @@
 | qwen3.8-27b | voyage3_test_nl_only_gold | 0.2258 | 0.4364 | 0 | 0 | 0 | 1 | 0.7742 | 0.8727 |
 | qwen3.8-flash | voyage3_test_nl_only_gold | 0.1484 | 0.4599 | 0 | 0 | 0 | 1 | 0.8516 | 0.9199 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 0.1161 | 0.5717 | 0.5556 | 0.2222 | 0.3175 | 0.7445 | 0.9273 | 0.8259 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 0.2065 | 0.6458 | 0.5625 | 0.4 | 0.4675 | 0.7805 | 0.8727 | 0.824 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 0.0645 | 0.5248 | 0.6 | 0.1333 | 0.2182 | 0.731 | 0.9636 | 0.8314 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 0.0387 | 0.4954 | 0.6667 | 0.0889 | 0.1569 | 0.7248 | 0.9818 | 0.834 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 0.0323 | 0.4992 | 0.8 | 0.0889 | 0.16 | 0.7267 | 0.9909 | 0.8385 |
@@ -87,6 +89,7 @@
 | qwen3.8-27b | voyage3_test_nl_top_100 | 0.0839 | 0.5758 | 0.6923 | 0.2 | 0.3103 | 0.7465 | 0.9636 | 0.8413 |
 | qwen3.8-flash | voyage3_test_nl_top_100 | nan | nan | nan | nan | nan | nan | nan | nan |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.1355 | 0.4637 | 0 | 0 | 0 | 1 | 0.8645 | 0.9273 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 0.0516 | 0.4868 | 0 | 0 | 0 | 1 | 0.9484 | 0.9735 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 0.0452 | 0.4884 | 0 | 0 | 0 | 1 | 0.9548 | 0.9769 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 0.0387 | 0.4901 | 0 | 0 | 0 | 1 | 0.9613 | 0.9803 |

@@ -1,6 +1,7 @@
 | Model | Setup | Answers | InputTokens | OutputTokens | ReasoningTokens | CostUSD | CostUSDNoCache |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 392516 | 759580 | 277187 | 4.1904 | 4.1904 |
+| claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 155 | 730836 | 260461 | 170864 | 0.2033 | 0.2033 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 155 | 388021 | 125214 | 44334 | 3.0423 | 3.0423 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 155 | 309673 | 39316 | 0 | 0.1159 | 0.1159 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 155 | 304799 | 168339 | 128758 | 0.5123 | 0.5123 |
@@ -44,6 +45,7 @@
 | qwen3.8-27b | voyage3_test_nl_only_gold | 155 | 304950 | 168506 | 130869 | 0.6764 | 0.6764 |
 | qwen3.8-flash | voyage3_test_nl_only_gold | 155 | 311108 | 538419 | 480514 | 0.2928 | 0.2985 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 155 | 7527985 | 583047 | 235426 | 10.4432 | 10.4432 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 155 | 11657197 | 464229 | 324195 | 2.0989 | 2.0989 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 155 | 7523490 | 392548 | 131566 | 28.4587 | 28.4587 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 155 | 6946416 | 407573 | 340998 | 1.9848 | 1.9848 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 155 | 6478638 | 512470 | 438798 | 3.2141 | 3.2248 |
@@ -86,6 +88,7 @@
 | qwen3.6-35b-a3b | voyage3_test_nl_top_100 | 155 | 6564151 | 477127 | 418895 | 3.2363 | 3.2517 |
 | qwen3.8-27b | voyage3_test_nl_top_100 | 155 | 6564151 | 323489 | 227582 | 3.9890 | 3.9890 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 7546830 | 611815 | 243180 | 10.6059 | 10.6059 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 12050280 | 497462 | 343049 | 2.3043 | 2.3043 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 7542335 | 340604 | 109355 | 27.7361 | 27.7361 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 155 | 6963830 | 509772 | 444227 | 2.0332 | 2.0332 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 155 | 6589907 | 504818 | 431130 | 3.1442 | 3.2390 |

@@ -1,0 +1,6 @@
+{
+    "name": "claude-haiku-5-5",
+    "runner": "claude",
+    "usd_per_mtok": {"input": 0.10, "output": 0.50},
+    "long_prompt": {"over_tokens": 100000, "input": 0.50, "output": 2.50}
+}

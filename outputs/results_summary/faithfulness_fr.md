@@ -39,6 +39,7 @@
 | qwen3.5-397b-a17b | voyage3_test_nl_only_gold | 0.9071 | 0.7071 | 1 |
 | qwen3.5-9b | voyage3_test_nl_only_gold | 0.89 | 0.7287 | 1 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 0.9017 | 0.9017 | 1 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 0.9657 | 0.9463 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 0.9621 | 0.9492 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 0.9291 | 0.9121 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 0.9342 | 0.9407 | 1 |

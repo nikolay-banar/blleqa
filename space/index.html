@@ -109,7 +109,7 @@ footer{padding-block:32px}
 <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="key"><span>Shading, per column:</span><span>weakest</span><span class="ramp"></span><span>best</span></div>
 <p id="status" class="muted" role="status">Loading results…</p>
-<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. All models were run through its API, which also reported the token counts and the prices behind the costs. Costs are fixed at the time of the run and leave out cache discounts. Quantization is that of the OpenRouter providers used.</p>
+<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. Models were run through its API, which also reported the token counts and the prices behind the costs. Models marked “via Claude Code” were run through Anthropic’s Claude Code command-line tool instead, so their results are not strictly comparable; their costs are the reported token counts at Anthropic’s API prices. Costs are fixed at the time of the run and leave out cache discounts. Quantization is that of the OpenRouter providers used.</p>
 <h2>What the columns mean</h2>
 <dl id="defs" class="defs"></dl>
 <h2>Cite bLLeQA</h2>
@@ -156,11 +156,13 @@ const FILES = ['correctness', 'faithfulness', 'citation', 'refusal', 'cost'];
 const SETUPS = {top_100: 'Top 100 retrieved', top_100_plus_gold: 'Top 100 retrieved + gold', only_gold: 'Gold articles only'};
 const pct = v => (v * 100).toFixed(1), num = v => v.toFixed(2), int = v => v.toLocaleString('en-US'), usd = v => '$' + v.toFixed(2);
 
-// Model: [developer, Hugging Face id, quantization]. No id means proprietary; no quantization means it is not known for certain. Add new models here; unlisted ones still appear, without a link or type.
+// Model: [developer, Hugging Face id, quantization, how it was run if not through OpenRouter]. No id means proprietary; no quantization means it is not known for certain. Add new models here; unlisted ones still appear, without a link or type.
 const MODELS = {
   'claude-haiku-4.5': ['Anthropic'],
+  'claude-haiku-5.5-cli': ['Anthropic', null, null, 'via Claude Code'],
   'claude-sonnet-4.6': ['Anthropic'],
   'deepseek-v3.2': ['DeepSeek', 'deepseek-ai/DeepSeek-V3.2'],
+  'deepseek-v4.1-flash-1214': ['DeepSeek', 'deepseek-ai/DeepSeek-V4.1-Flash-1214', 'fp8'],
   'gemini-2.5-flash': ['Google'],
   'gemini-3-flash': ['Google'],
   'gemini-3.1-flash-lite': ['Google'],
@@ -188,6 +190,7 @@ const MODELS = {
   'ministral-3b': ['Mistral AI', 'mistralai/Ministral-3-3B-Instruct-2512'],
   'ministral-8b': ['Mistral AI', 'mistralai/Ministral-3-8B-Instruct-2512'],
   'mistral-large': ['Mistral AI', 'mistralai/Mistral-Large-3-675B-Instruct-2512'],
+  'mistral-5-flash': ['Mistral AI', 'mistralai/NemoChonk-Flash-422B-A24B-Preview'],
   'muse-glimmer-30b': ['Meta', 'meta-models/Muse-Glimmer-30B', 'bf16'],
   'nemotron-3-super-120b-a12b': ['NVIDIA', 'nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8', 'bf16'],
   'qwen3-235b-a22b': ['Qwen', 'Qwen/Qwen3-235B-A22B-Instruct-2507', 'bf16'],
@@ -202,6 +205,7 @@ const MODELS = {
   'qwen3.6-35b-a3b': ['Qwen', 'Qwen/Qwen3.6-35B-A3B', 'fp8'],
   'qwen3.8-27b': ['Qwen', 'Qwen/Qwen3.8-27B', 'bf16'],
   'qwen3.8-flash': ['Qwen'],
+  'qwen4-35b-a3b': ['Qwen', 'Qwen/Qwen4-35B-A3B', 'bf16'],
 };
 
 // [column in the .md file, label, format, explanation]; the first column of a view is its default ranking.
@@ -340,7 +344,7 @@ async function draw() {
     name.scope = 'row';
     if (info?.[1]) { const a = el('a', r.Model); a.href = 'https://huggingface.co/' + info[1]; a.target = '_blank'; a.rel = 'noopener'; name.append(a); }
     else name.append(r.Model);
-    if (info) name.append(el('small', info[0] + (info[1] ? ' · open' : ' · proprietary') + (info[2] ? ' · ' + info[2] : '')));
+    if (info) name.append(el('small', info[0] + (info[1] ? ' · open' : ' · proprietary') + (info[2] ? ' · ' + info[2] : '') + (info[3] ? ' · ' + info[3] : '')));
     line.append(place, name);
     for (const [id, , fmt] of cols) {
       const ok = Number.isFinite(r[id]), td = el('td', ok ? fmt(r[id]) : '–', id === key ? 'sorted' : ''), s = ok ? shade(id, r[id]) : null;
