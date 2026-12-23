@@ -47,6 +47,7 @@
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 155 | 7527985 | 583047 | 235426 | 10.4432 | 10.4432 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 155 | 11657197 | 464229 | 324195 | 2.0989 | 2.0989 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 155 | 7523490 | 392548 | 131566 | 28.4587 | 28.4587 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100 | 155 | 10722393 | 196755 | 44020 | 23.4123 | 23.4123 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 155 | 6946416 | 407573 | 340998 | 1.9848 | 1.9848 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 155 | 6478638 | 512470 | 438798 | 3.2141 | 3.2248 |
 | gemini-3-flash | voyage3_test_nl_top_100 | 155 | 6573805 | 405145 | 338812 | 4.0118 | 4.5023 |

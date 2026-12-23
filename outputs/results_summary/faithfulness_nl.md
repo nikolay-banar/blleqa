@@ -46,6 +46,7 @@
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 0.901 | 0.8687 | 1 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 0.9544 | 0.8834 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 0.9455 | 0.9261 | 1 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100 | 0.963 | 0.9436 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 0.9157 | 0.9028 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 0.918 | 0.9188 | 1 |
 | gemini-3-flash | voyage3_test_nl_top_100 | 0.9573 | 0.9444 | 1 |
