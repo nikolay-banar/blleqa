@@ -12,25 +12,69 @@ COST_TABLE_COLUMNS = [
     "OutputTokens",
     "ReasoningTokens",
     "CostUSD",
+    "CostUSDNoCache",
 ]
 
 
-def summarize_generation_file(
-    generation_file: Path, *, model_name: str, setup_name: str
-) -> dict[str, object] | None:
-    """Sum the OpenRouter usage saved with each answer.
+def _input_price(usage: dict) -> float:
+    """Price per input token that was effectively paid, cache discount included."""
+    tokens = usage.get("prompt_tokens") or 0
+    details = usage.get("cost_details") or {}
+    return (details.get("upstream_inference_prompt_cost") or 0) / tokens if tokens else 0.0
 
-    Returns None if any answer has no usage or cost, so totals are never partial.
+
+def _cached_tokens(usage: dict) -> int:
+    return (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+
+
+def _full_input_prices(calls: list[tuple[str, dict]]) -> dict[str, float]:
+    """Full input price per provider: caching only lowers it, so take the highest."""
+    prices: dict[str, float] = {}
+    for provider, usage in calls:
+        prices[provider] = max(prices.get(provider, 0.0), _input_price(usage))
+    return prices
+
+
+def _cost_without_cache(usage: dict, full_price: float) -> float:
+    """Charged cost plus the cache discount on the input tokens.
+
+    Any other discount OpenRouter applied to the call is kept.
     """
+    details = usage.get("cost_details") or {}
+    prompt_cost = details.get("upstream_inference_prompt_cost") or 0
+    list_cost = prompt_cost + (details.get("upstream_inference_completions_cost") or 0)
+    if not _cached_tokens(usage) or not list_cost:
+        return usage["cost"]
+    cache_discount = max(0.0, full_price * usage["prompt_tokens"] - prompt_cost)
+    return usage["cost"] + cache_discount * usage["cost"] / list_cost
+
+
+def load_calls(generation_file: Path) -> list[tuple[str, dict]] | None:
+    """Return (provider, usage) per answer, or None if any cost is missing."""
     payload = json.loads(generation_file.read_text(encoding="utf-8"))
-    answers = payload.get("answers", [])
-    usages = [(answer.get("raw") or {}).get("usage") or {} for answer in answers]
-    if not usages or any(usage.get("cost") is None for usage in usages):
+    raws = [answer.get("raw") or {} for answer in payload.get("answers", [])]
+    calls = [(str(raw.get("provider")), raw.get("usage") or {}) for raw in raws]
+    if not calls or any(usage.get("cost") is None for _, usage in calls):
         return None
+    return calls
+
+
+def summarize_calls(
+    calls: list[tuple[str, dict]],
+    model_calls: list[tuple[str, dict]],
+    *,
+    model_name: str,
+    setup_name: str,
+) -> dict[str, object]:
+    """Sum one run. model_calls are the calls of all runs of the same model."""
+    usages = [usage for _, usage in calls]
+    # Prices can change between runs, so prefer uncached answers from this run.
+    prices = _full_input_prices(model_calls)
+    prices.update(_full_input_prices([c for c in calls if not _cached_tokens(c[1])]))
     return {
         "Model": model_name,
         "Setup": setup_name,
-        "Answers": len(answers),
+        "Answers": len(calls),
         "InputTokens": sum(usage.get("prompt_tokens") or 0 for usage in usages),
         "OutputTokens": sum(usage.get("completion_tokens") or 0 for usage in usages),
         "ReasoningTokens": sum(
@@ -38,6 +82,9 @@ def summarize_generation_file(
             for usage in usages
         ),
         "CostUSD": float(sum(usage["cost"] for usage in usages)),
+        "CostUSDNoCache": float(
+            sum(_cost_without_cache(usage, prices[provider]) for provider, usage in calls)
+        ),
     }
 
 
@@ -65,18 +112,31 @@ def main() -> None:
 
     # Only files named after a model config are real runs (skips debug outputs).
     models = {path.stem for path in Path(args.config_dir).glob("*.json")}
-    rows: list[dict[str, object]] = []
-    for path in sorted((Path(args.generation_dir) / args.lang).glob("*/*.json")):
+    runs: dict[tuple[str, str, str], list[tuple[str, dict]]] = {}
+    # Both languages are read, because full prices are shared between a model's runs.
+    for path in sorted(Path(args.generation_dir).glob("*/*/*.json")):
+        run_lang, setup_name = path.parts[-3], path.parts[-2]
         if path.stem not in models:
-            print(f"Skipping {path}: no matching model config.")
+            if run_lang == args.lang:
+                print(f"Skipping {path}: no matching model config.")
             continue
-        row = summarize_generation_file(
-            path, model_name=path.stem, setup_name=path.parent.name
+        calls = load_calls(path)
+        if calls is None:
+            if run_lang == args.lang:
+                print(f"Skipping {path}: usage or cost is missing for some answers.")
+            continue
+        runs[run_lang, setup_name, path.stem] = calls
+
+    model_calls: dict[str, list[tuple[str, dict]]] = {}
+    for (_, _, model_name), calls in runs.items():
+        model_calls.setdefault(model_name, []).extend(calls)
+    rows = [
+        summarize_calls(
+            calls, model_calls[model_name], model_name=model_name, setup_name=setup_name
         )
-        if row is None:
-            print(f"Skipping {path}: usage or cost is missing for some answers.")
-            continue
-        rows.append(row)
+        for (run_lang, setup_name, model_name), calls in runs.items()
+        if run_lang == args.lang
+    ]
 
     table = format_markdown(rows)
     print(table)

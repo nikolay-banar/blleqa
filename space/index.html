@@ -109,7 +109,7 @@ footer{padding-block:32px}
 <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="key"><span>Shading, per column:</span><span>weakest</span><span class="ramp"></span><span>best</span></div>
 <p id="status" class="muted" role="status">Loading results…</p>
-<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. All models were run through its API, which also reported the costs and token counts. Quantization is that of the OpenRouter providers used.</p>
+<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. All models were run through its API, which also reported the token counts and the prices behind the costs. Costs are fixed at the time of the run and leave out cache discounts. Quantization is that of the OpenRouter providers used.</p>
 <h2>What the columns mean</h2>
 <dl id="defs" class="defs"></dl>
 <h2>Cite bLLeQA</h2>
@@ -210,7 +210,7 @@ const C = {
   faith: ['RagasFaithCorrected', 'Faithfulness %', pct, 'How far the answer is supported by the articles it cites (RAGAS). A justified refusal counts as 100% and an unjustified one as 0%.'],
   citr: ['CitRec', 'Citation recall %', pct, 'Share of gold articles that the answer cites.'],
   reff: ['RefF1', 'Refusal F1 %', pct, 'Balance of refusal precision and recall.'],
-  cost: ['CostUSD', 'Cost', usd, 'What OpenRouter charged to generate the saved answers for the whole test set, in US dollars. Excludes judge calls and failed attempts. Prices depend on the provider, the date and caching.'],
+  cost: ['CostUSDNoCache', 'Cost', usd, 'Cost of generating the saved answers for the whole test set, in US dollars, at the prices charged when the model was run. Discounts for cached input are removed so that models can be compared. Excludes judge calls and failed attempts.'],
 };
 const VIEWS = {
   overview: {label: 'Overview', files: FILES, cols: [C.acc, C.faith, C.citr, C.reff, C.cost]},
@@ -249,7 +249,7 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 const setupKey = s => s.replace(/^.*?_test_(nl|fr)_/, '');
 const cache = {};
 const state = {view: 'overview', sort: null, desc: true, lang: 'nl', type: ''};
-const LOWER = ['CostUSD', 'NonCorrect', 'IncorrectRefusals'];   // lower is better
+const LOWER = ['CostUSDNoCache', 'NonCorrect', 'IncorrectRefusals'];   // lower is better
 const PLAIN = ['RefRate', 'InputTokens', 'OutputTokens', 'ReasoningTokens', 'Answers', 'Cov', 'RagasCov'];   // neither is better: no shading
 const typeOf = m => !MODELS[m] ? null : MODELS[m][1] ? 'open' : 'prop';
 
@@ -303,7 +303,7 @@ async function draw() {
     const [lo, hi] = range[id];
     if (PLAIN.includes(id) || hi === lo) return null;
     // Costs span two orders of magnitude, so they are compared on a log scale.
-    const f = id === 'CostUSD' ? Math.log : Number, t = (f(v) - f(lo)) / (f(hi) - f(lo));
+    const f = id === 'CostUSDNoCache' ? Math.log : Number, t = (f(v) - f(lo)) / (f(hi) - f(lo));
     return 3 + 67 * (LOWER.includes(id) ? 1 - t : t) ** 2;   // squared, so the leaders stand out
   };
 
@@ -367,12 +367,12 @@ function plot() {
   $('tip').hidden = true;
   if ($('chart').hidden || !W) return;
   const [id, label] = C[$('metric').value];
-  const usable = r => r.CostUSD > 0 && Number.isFinite(r[id]);
+  const usable = r => r.CostUSDNoCache > 0 && Number.isFinite(r[id]);
   const base = state.every.filter(usable), shown = state.rows.filter(usable);
   const add = (tag, attrs, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
   svg.replaceChildren(); points = [];
   if (!base.length) return;
-  const L = 44, R = 20, T = 16, B = 48, cost = base.map(r => r.CostUSD), qual = base.map(r => r[id] * 100);
+  const L = 44, R = 20, T = 16, B = 48, cost = base.map(r => r.CostUSDNoCache), qual = base.map(r => r[id] * 100);
   const x0 = Math.log(Math.min(...cost) * .8), x1 = Math.log(Math.max(...cost) * 1.25);
   const y0 = Math.max(0, Math.floor((Math.min(...qual) - 2) / 10) * 10), y1 = Math.min(100, Math.ceil((Math.max(...qual) + 2) / 10) * 10);
   const X = v => L + (Math.log(v) - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
@@ -385,8 +385,8 @@ function plot() {
   }
   add('text', {x: L + (W - L - R) / 2, y: H - 6, 'text-anchor': 'middle'}, W < 500 ? 'Cost for 155 questions (log scale)' : 'Cost of generating all 155 answers, US dollars (log scale)');
   add('text', {x: L, y: 11}, label);
-  points = shown.map(r => ({r, x: X(r.CostUSD), y: Y(r[id] * 100), text: `${r.Model}\n${label.replace(' %', '')}: ${pct(r[id])}%\nCost: ${usd(r.CostUSD)}`}));
-  const front = points.filter(p => !points.some(o => o !== p && o.r.CostUSD <= p.r.CostUSD && o.r[id] >= p.r[id] && (o.r.CostUSD < p.r.CostUSD || o.r[id] > p.r[id]))).sort((a, b) => b.r[id] - a.r[id]);
+  points = shown.map(r => ({r, x: X(r.CostUSDNoCache), y: Y(r[id] * 100), text: `${r.Model}\n${label.replace(' %', '')}: ${pct(r[id])}%\nCost: ${usd(r.CostUSDNoCache)}`}));
+  const front = points.filter(p => !points.some(o => o !== p && o.r.CostUSDNoCache <= p.r.CostUSDNoCache && o.r[id] >= p.r[id] && (o.r.CostUSDNoCache < p.r.CostUSDNoCache || o.r[id] > p.r[id]))).sort((a, b) => b.r[id] - a.r[id]);
   // Stepped, because between two models the best you can get is still the cheaper one.
   if (front.length > 1) add('path', {class: 'front', d: [...front].reverse().map((p, i) => i ? `H${p.x}V${p.y}` : `M${p.x} ${p.y}`).join('')});
   for (const p of points) typeOf(p.r.Model) === 'prop'

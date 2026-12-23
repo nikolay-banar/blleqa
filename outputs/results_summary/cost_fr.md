@@ -1,116 +1,116 @@
-| Model | Setup | Answers | InputTokens | OutputTokens | ReasoningTokens | CostUSD |
-| --- | --- | --- | --- | --- | --- | --- |
-| claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 364030 | 633395 | 249646 | 3.5310 |
-| claude-sonnet-4.6 | voyage3_test_nl_only_gold | 155 | 359535 | 120863 | 44675 | 2.8916 |
-| deepseek-v3.2 | voyage3_test_nl_only_gold | 155 | 274738 | 109634 | 86068 | 0.1441 |
-| gemini-2.5-flash | voyage3_test_nl_only_gold | 155 | 267024 | 155031 | 121650 | 0.4644 |
-| gemini-3-flash | voyage3_test_nl_only_gold | 155 | 267024 | 295330 | 194107 | 1.0195 |
-| gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 155 | 288724 | 94028 | 73278 | 0.2132 |
-| gemini-3.1-pro | voyage3_test_nl_only_gold | 155 | 266163 | 143675 | 114936 | 2.2564 |
-| gemma-3-12b-it | voyage3_test_nl_only_gold | 155 | 268419 | 27610 | 0 | 0.0143 |
-| gemma-3-27b-it | voyage3_test_nl_only_gold | 155 | 268419 | 26052 | 0 | 0.0332 |
-| gemma-3-4b-it | voyage3_test_nl_only_gold | 155 | 268419 | 34588 | 0 | 0.0135 |
-| gemma-4-26b-a4b-it | voyage3_test_nl_only_gold | 155 | 270899 | 308090 | 299880 | 0.1585 |
-| gemma-4-31b-it | voyage3_test_nl_only_gold | 155 | 270899 | 148766 | 127287 | 0.0974 |
-| glm-4.7-flash | voyage3_test_nl_only_gold | 155 | 277896 | 76052 | 75850 | 0.0442 |
-| glm-5 | voyage3_test_nl_only_gold | 155 | 293652 | 288022 | 274908 | 1.2012 |
-| gpt-5-mini | voyage3_test_nl_only_gold | 155 | 266176 | 155251 | 118464 | 0.3770 |
-| gpt-5-nano | voyage3_test_nl_only_gold | 155 | 266176 | 414818 | 379136 | 0.1792 |
-| gpt-5.4 | voyage3_test_nl_only_gold | 155 | 266176 | 84740 | 59276 | 1.9365 |
-| gpt-oss-120b | voyage3_test_nl_only_gold | 155 | 265866 | 77683 | 69536 | 0.0432 |
-| gpt-oss-20b | voyage3_test_nl_only_gold | 155 | 265866 | 90324 | 85006 | 0.0206 |
-| kimi-k2-thinking | voyage3_test_nl_only_gold | 155 | 308269 | 465362 | 475831 | 1.3306 |
-| kimi-k2.5 | voyage3_test_nl_only_gold | 155 | 308269 | 355609 | 369326 | 1.2294 |
-| kimi-k2 | voyage3_test_nl_only_gold | 155 | 308269 | 26685 | 0 | 0.2517 |
-| llama-3.3-70b-instruct | voyage3_test_nl_only_gold | 155 | 293109 | 55623 | 0 | 0.2476 |
-| llama-4-maverick | voyage3_test_nl_only_gold | 155 | 256627 | 20972 | 0 | 0.0956 |
-| llama-4-scout | voyage3_test_nl_only_gold | 155 | 256416 | 99188 | 0 | 0.0503 |
-| ministral-14b | voyage3_test_nl_only_gold | 155 | 264790 | 44731 | 0 | 0.0531 |
-| ministral-3b | voyage3_test_nl_only_gold | 155 | 264790 | 37255 | 0 | 0.0257 |
-| ministral-8b | voyage3_test_nl_only_gold | 155 | 264790 | 43905 | 0 | 0.0395 |
-| mistral-large | voyage3_test_nl_only_gold | 155 | 264790 | 44157 | 0 | 0.1773 |
-| nemotron-3-super-120b-a12b | voyage3_test_nl_only_gold | 155 | 266340 | 152939 | 159111 | 0.2175 |
-| qwen3-235b-a22b | voyage3_test_nl_only_gold | 155 | 289767 | 31808 | 0 | 0.0322 |
-| qwen3-30b-a3b-instruct | voyage3_test_nl_only_gold | 155 | 289767 | 33572 | 0 | 0.0390 |
-| qwen3-next-80b-a3b-instruct | voyage3_test_nl_only_gold | 155 | 290077 | 20230 | 0 | 0.0739 |
-| qwen3.5-122b-a10b | voyage3_test_nl_only_gold | 155 | 268572 | 839704 | 818991 | 2.0959 |
-| qwen3.5-27b | voyage3_test_nl_only_gold | 155 | 268572 | 605525 | 584023 | 0.9970 |
-| qwen3.5-35b-a3b | voyage3_test_nl_only_gold | 155 | 268326 | 748145 | 753724 | 1.0884 |
-| qwen3.5-397b-a17b | voyage3_test_nl_only_gold | 155 | 268248 | 764125 | 757957 | 2.8639 |
-| qwen3.5-9b | voyage3_test_nl_only_gold | 155 | 268107 | 732557 | 694291 | 0.1367 |
-| claude-haiku-4.5 | voyage3_test_nl_top_100 | 155 | 6912677 | 666326 | 278073 | 10.2443 |
-| claude-sonnet-4.6 | voyage3_test_nl_top_100 | 155 | 6908182 | 349112 | 118497 | 25.9612 |
-| deepseek-v3.2 | voyage3_test_nl_top_100 | 155 | 6072879 | 277322 | 242371 | 1.8252 |
-| gemini-2.5-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 500893 | 441499 | 2.9268 |
-| gemini-3-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 379460 | 322338 | 3.7989 |
-| gemini-3.1-flash-lite | voyage3_test_nl_top_100 | 155 | 5726984 | 135907 | 107819 | 1.6310 |
-| gemini-3.1-pro | voyage3_test_nl_top_100 | 155 | 5705284 | 199493 | 161912 | 13.7607 |
-| gemma-3-12b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 63983 | 0 | 0.2366 |
-| gemma-3-27b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 45431 | 0 | 0.4770 |
-| gemma-3-4b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 214004 | 0 | 0.2454 |
-| gemma-4-26b-a4b-it | voyage3_test_nl_top_100 | 155 | 5709168 | 729642 | 601157 | 1.0340 |
-| gemma-4-31b-it | voyage3_test_nl_top_100 | 155 | 5709159 | 258503 | 207008 | 0.9027 |
-| glm-4.7-flash | voyage3_test_nl_top_100 | 155 | 5974973 | 172849 | 175421 | 0.4109 |
-| glm-5 | voyage3_test_nl_top_100 | 155 | 5992547 | 548167 | 523269 | 7.5662 |
-| gpt-5-mini | voyage3_test_nl_top_100 | 155 | 5390700 | 290362 | 238912 | 1.0123 |
-| gpt-5-nano | voyage3_test_nl_top_100 | 155 | 5390700 | 807605 | 762048 | 0.5926 |
-| gpt-5.4 | voyage3_test_nl_top_100 | 155 | 5392217 | 198962 | 160450 | 6.3720 |
-| gpt-oss-120b | voyage3_test_nl_top_100 | 155 | 5390390 | 109891 | 93303 | 0.7193 |
-| gpt-oss-20b | voyage3_test_nl_top_100 | 155 | 5390390 | 190338 | 185589 | 0.1884 |
-| kimi-k2-thinking | voyage3_test_nl_top_100 | 155 | 6737533 | 649945 | 629917 | 5.5933 |
-| kimi-k2.5 | voyage3_test_nl_top_100 | 155 | 6743532 | 549916 | 547335 | 5.6321 |
-| kimi-k2 | voyage3_test_nl_top_100 | 155 | 6743532 | 34925 | 0 | 4.1334 |
-| llama-3.3-70b-instruct | voyage3_test_nl_top_100 | 155 | 6256576 | 100740 | 0 | 4.5137 |
-| llama-4-maverick | voyage3_test_nl_top_100 | 155 | 5350562 | 264358 | 0 | 1.8524 |
-| llama-4-scout | voyage3_test_nl_top_100 | 155 | 5346507 | 138038 | 0 | 0.4691 |
-| ministral-14b | voyage3_test_nl_top_100 | 155 | 5609827 | 58659 | 0 | 1.0881 |
-| ministral-3b | voyage3_test_nl_top_100 | 155 | 5609827 | 52364 | 0 | 0.4757 |
-| ministral-8b | voyage3_test_nl_top_100 | 155 | 5609827 | 72000 | 0 | 0.8412 |
-| mistral-large | voyage3_test_nl_top_100 | 155 | 5609827 | 65231 | 0 | 2.8796 |
-| nemotron-3-super-120b-a12b | voyage3_test_nl_top_100 | 155 | 5611377 | 686083 | 673333 | 2.3009 |
-| qwen3-235b-a22b | voyage3_test_nl_top_100 | 155 | 6341561 | 254664 | 0 | 0.6596 |
-| qwen3-30b-a3b-instruct | voyage3_test_nl_top_100 | 155 | 6341561 | 126948 | 0 | 0.6722 |
-| qwen3-next-80b-a3b-instruct | voyage3_test_nl_top_100 | 155 | 6341871 | 36596 | 0 | 1.0062 |
-| qwen3.5-122b-a10b | voyage3_test_nl_top_100 | 155 | 5656685 | 1424733 | 1385500 | 5.1164 |
-| qwen3.5-27b | voyage3_test_nl_top_100 | 155 | 5656685 | 825502 | 783407 | 2.3908 |
-| qwen3.5-35b-a3b | voyage3_test_nl_top_100 | 155 | 5656424 | 1012645 | 944257 | 2.7276 |
-| qwen3.5-397b-a17b | voyage3_test_nl_top_100 | 155 | 5656523 | 404473 | 360753 | 4.6412 |
-| qwen3.5-9b | voyage3_test_nl_top_100 | 155 | 5656220 | 972924 | 893488 | 0.7116 |
-| claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6929937 | 649234 | 268576 | 10.1761 |
-| claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 6925442 | 365244 | 134820 | 26.2550 |
-| deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 155 | 6087807 | 298898 | 263773 | 1.7776 |
-| gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 460946 | 400650 | 2.8291 |
-| gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 356579 | 297603 | 3.8707 |
-| gemini-3.1-flash-lite | voyage3_test_nl_top_100_plus_gold | 155 | 5740633 | 132300 | 103431 | 1.6336 |
-| gemini-3.1-pro | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 206848 | 166741 | 13.7440 |
-| gemma-3-12b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 59079 | 0 | 0.2365 |
-| gemma-3-27b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 54677 | 0 | 0.4822 |
-| gemma-3-4b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 215446 | 0 | 0.2460 |
-| gemma-4-26b-a4b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5722808 | 848043 | 685038 | 1.0832 |
-| gemma-4-31b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5722808 | 255981 | 206234 | 0.9036 |
-| glm-4.7-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5989827 | 163865 | 159915 | 0.4127 |
-| glm-5 | voyage3_test_nl_top_100_plus_gold | 155 | 6003967 | 568579 | 541675 | 7.6770 |
-| gpt-5-mini | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 278721 | 229248 | 1.9070 |
-| gpt-5-nano | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 794387 | 748160 | 0.5877 |
-| gpt-5.4 | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 213047 | 171063 | 16.7059 |
-| gpt-oss-120b | voyage3_test_nl_top_100_plus_gold | 155 | 5403749 | 120619 | 104197 | 0.8755 |
-| gpt-oss-20b | voyage3_test_nl_top_100_plus_gold | 155 | 5403749 | 189116 | 187687 | 0.1886 |
-| kimi-k2-thinking | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 701558 | 674155 | 5.7603 |
-| kimi-k2.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 555929 | 546537 | 5.6814 |
-| kimi-k2 | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 39668 | 0 | 4.1555 |
-| llama-3.3-70b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6272084 | 42148 | 0 | 4.4831 |
-| llama-4-maverick | voyage3_test_nl_top_100_plus_gold | 155 | 5359745 | 146037 | 0 | 1.7695 |
-| llama-4-scout | voyage3_test_nl_top_100_plus_gold | 155 | 5359524 | 184093 | 0 | 0.4840 |
-| ministral-14b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 61277 | 0 | 1.1264 |
-| ministral-3b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 54667 | 0 | 0.5626 |
-| ministral-8b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 74910 | 0 | 0.8467 |
-| mistral-large | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 67970 | 0 | 2.8906 |
-| nemotron-3-super-120b-a12b | voyage3_test_nl_top_100_plus_gold | 155 | 5624831 | 608858 | 633898 | 2.2354 |
-| qwen3-235b-a22b | voyage3_test_nl_top_100_plus_gold | 155 | 6357080 | 93989 | 0 | 0.6451 |
-| qwen3-30b-a3b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6357080 | 247586 | 0 | 0.7100 |
-| qwen3-next-80b-a3b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6357390 | 43907 | 0 | 1.0195 |
-| qwen3.5-122b-a10b | voyage3_test_nl_top_100_plus_gold | 155 | 5670512 | 1226129 | 1187501 | 4.6439 |
-| qwen3.5-27b | voyage3_test_nl_top_100_plus_gold | 155 | 5670512 | 1062712 | 1018866 | 2.7636 |
-| qwen3.5-35b-a3b | voyage3_test_nl_top_100_plus_gold | 155 | 5670251 | 958697 | 892701 | 2.6373 |
-| qwen3.5-397b-a17b | voyage3_test_nl_top_100_plus_gold | 155 | 5670254 | 414292 | 368879 | 4.7468 |
-| qwen3.5-9b | voyage3_test_nl_top_100_plus_gold | 155 | 5670047 | 1000175 | 864552 | 0.7170 |
+| Model | Setup | Answers | InputTokens | OutputTokens | ReasoningTokens | CostUSD | CostUSDNoCache |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 364030 | 633395 | 249646 | 3.5310 | 3.5310 |
+| claude-sonnet-4.6 | voyage3_test_nl_only_gold | 155 | 359535 | 120863 | 44675 | 2.8916 | 2.8916 |
+| deepseek-v3.2 | voyage3_test_nl_only_gold | 155 | 274738 | 109634 | 86068 | 0.1441 | 0.1441 |
+| gemini-2.5-flash | voyage3_test_nl_only_gold | 155 | 267024 | 155031 | 121650 | 0.4644 | 0.4677 |
+| gemini-3-flash | voyage3_test_nl_only_gold | 155 | 267024 | 295330 | 194107 | 1.0195 | 1.0195 |
+| gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 155 | 288724 | 94028 | 73278 | 0.2132 | 0.2132 |
+| gemini-3.1-pro | voyage3_test_nl_only_gold | 155 | 266163 | 143675 | 114936 | 2.2564 | 2.2564 |
+| gemma-3-12b-it | voyage3_test_nl_only_gold | 155 | 268419 | 27610 | 0 | 0.0143 | 0.0143 |
+| gemma-3-27b-it | voyage3_test_nl_only_gold | 155 | 268419 | 26052 | 0 | 0.0332 | 0.0332 |
+| gemma-3-4b-it | voyage3_test_nl_only_gold | 155 | 268419 | 34588 | 0 | 0.0135 | 0.0135 |
+| gemma-4-26b-a4b-it | voyage3_test_nl_only_gold | 155 | 270899 | 308090 | 299880 | 0.1585 | 0.1585 |
+| gemma-4-31b-it | voyage3_test_nl_only_gold | 155 | 270899 | 148766 | 127287 | 0.0974 | 0.0974 |
+| glm-4.7-flash | voyage3_test_nl_only_gold | 155 | 277896 | 76052 | 75850 | 0.0442 | 0.0471 |
+| glm-5 | voyage3_test_nl_only_gold | 155 | 293652 | 288022 | 274908 | 1.2012 | 1.2012 |
+| gpt-5-mini | voyage3_test_nl_only_gold | 155 | 266176 | 155251 | 118464 | 0.3770 | 0.3770 |
+| gpt-5-nano | voyage3_test_nl_only_gold | 155 | 266176 | 414818 | 379136 | 0.1792 | 0.1792 |
+| gpt-5.4 | voyage3_test_nl_only_gold | 155 | 266176 | 84740 | 59276 | 1.9365 | 1.9365 |
+| gpt-oss-120b | voyage3_test_nl_only_gold | 155 | 265866 | 77683 | 69536 | 0.0432 | 0.0432 |
+| gpt-oss-20b | voyage3_test_nl_only_gold | 155 | 265866 | 90324 | 85006 | 0.0206 | 0.0206 |
+| kimi-k2-thinking | voyage3_test_nl_only_gold | 155 | 308269 | 465362 | 475831 | 1.3306 | 1.3484 |
+| kimi-k2.5 | voyage3_test_nl_only_gold | 155 | 308269 | 355609 | 369326 | 1.2294 | 1.2518 |
+| kimi-k2 | voyage3_test_nl_only_gold | 155 | 308269 | 26685 | 0 | 0.2517 | 0.2517 |
+| llama-3.3-70b-instruct | voyage3_test_nl_only_gold | 155 | 293109 | 55623 | 0 | 0.2476 | 0.2476 |
+| llama-4-maverick | voyage3_test_nl_only_gold | 155 | 256627 | 20972 | 0 | 0.0956 | 0.0956 |
+| llama-4-scout | voyage3_test_nl_only_gold | 155 | 256416 | 99188 | 0 | 0.0503 | 0.0503 |
+| ministral-14b | voyage3_test_nl_only_gold | 155 | 264790 | 44731 | 0 | 0.0531 | 0.0619 |
+| ministral-3b | voyage3_test_nl_only_gold | 155 | 264790 | 37255 | 0 | 0.0257 | 0.0302 |
+| ministral-8b | voyage3_test_nl_only_gold | 155 | 264790 | 43905 | 0 | 0.0395 | 0.0463 |
+| mistral-large | voyage3_test_nl_only_gold | 155 | 264790 | 44157 | 0 | 0.1773 | 0.1986 |
+| nemotron-3-super-120b-a12b | voyage3_test_nl_only_gold | 155 | 266340 | 152939 | 159111 | 0.2175 | 0.2175 |
+| qwen3-235b-a22b | voyage3_test_nl_only_gold | 155 | 289767 | 31808 | 0 | 0.0322 | 0.0322 |
+| qwen3-30b-a3b-instruct | voyage3_test_nl_only_gold | 155 | 289767 | 33572 | 0 | 0.0390 | 0.0390 |
+| qwen3-next-80b-a3b-instruct | voyage3_test_nl_only_gold | 155 | 290077 | 20230 | 0 | 0.0739 | 0.0739 |
+| qwen3.5-122b-a10b | voyage3_test_nl_only_gold | 155 | 268572 | 839704 | 818991 | 2.0959 | 2.0959 |
+| qwen3.5-27b | voyage3_test_nl_only_gold | 155 | 268572 | 605525 | 584023 | 0.9970 | 0.9970 |
+| qwen3.5-35b-a3b | voyage3_test_nl_only_gold | 155 | 268326 | 748145 | 753724 | 1.0884 | 1.0884 |
+| qwen3.5-397b-a17b | voyage3_test_nl_only_gold | 155 | 268248 | 764125 | 757957 | 2.8639 | 2.8639 |
+| qwen3.5-9b | voyage3_test_nl_only_gold | 155 | 268107 | 732557 | 694291 | 0.1367 | 0.1367 |
+| claude-haiku-4.5 | voyage3_test_nl_top_100 | 155 | 6912677 | 666326 | 278073 | 10.2443 | 10.2443 |
+| claude-sonnet-4.6 | voyage3_test_nl_top_100 | 155 | 6908182 | 349112 | 118497 | 25.9612 | 25.9612 |
+| deepseek-v3.2 | voyage3_test_nl_top_100 | 155 | 6072879 | 277322 | 242371 | 1.8252 | 1.8252 |
+| gemini-2.5-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 500893 | 441499 | 2.9268 | 2.9638 |
+| gemini-3-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 379460 | 322338 | 3.7989 | 3.9910 |
+| gemini-3.1-flash-lite | voyage3_test_nl_top_100 | 155 | 5726984 | 135907 | 107819 | 1.6310 | 1.6356 |
+| gemini-3.1-pro | voyage3_test_nl_top_100 | 155 | 5705284 | 199493 | 161912 | 13.7607 | 13.8045 |
+| gemma-3-12b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 63983 | 0 | 0.2366 | 0.2366 |
+| gemma-3-27b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 45431 | 0 | 0.4770 | 0.4770 |
+| gemma-3-4b-it | voyage3_test_nl_top_100 | 155 | 5706679 | 214004 | 0 | 0.2454 | 0.2454 |
+| gemma-4-26b-a4b-it | voyage3_test_nl_top_100 | 155 | 5709168 | 729642 | 601157 | 1.0340 | 1.0340 |
+| gemma-4-31b-it | voyage3_test_nl_top_100 | 155 | 5709159 | 258503 | 207008 | 0.9027 | 0.9027 |
+| glm-4.7-flash | voyage3_test_nl_top_100 | 155 | 5974973 | 172849 | 175421 | 0.4109 | 0.4273 |
+| glm-5 | voyage3_test_nl_top_100 | 155 | 5992547 | 548167 | 523269 | 7.5662 | 7.5662 |
+| gpt-5-mini | voyage3_test_nl_top_100 | 155 | 5390700 | 290362 | 238912 | 1.0123 | 1.9284 |
+| gpt-5-nano | voyage3_test_nl_top_100 | 155 | 5390700 | 807605 | 762048 | 0.5926 | 0.5926 |
+| gpt-5.4 | voyage3_test_nl_top_100 | 155 | 5392217 | 198962 | 160450 | 6.3720 | 16.4650 |
+| gpt-oss-120b | voyage3_test_nl_top_100 | 155 | 5390390 | 109891 | 93303 | 0.7193 | 0.7193 |
+| gpt-oss-20b | voyage3_test_nl_top_100 | 155 | 5390390 | 190338 | 185589 | 0.1884 | 0.1884 |
+| kimi-k2-thinking | voyage3_test_nl_top_100 | 155 | 6737533 | 649945 | 629917 | 5.5933 | 5.6674 |
+| kimi-k2.5 | voyage3_test_nl_top_100 | 155 | 6743532 | 549916 | 547335 | 5.6321 | 5.6959 |
+| kimi-k2 | voyage3_test_nl_top_100 | 155 | 6743532 | 34925 | 0 | 4.1334 | 4.1334 |
+| llama-3.3-70b-instruct | voyage3_test_nl_top_100 | 155 | 6256576 | 100740 | 0 | 4.5137 | 4.5137 |
+| llama-4-maverick | voyage3_test_nl_top_100 | 155 | 5350562 | 264358 | 0 | 1.8524 | 1.8524 |
+| llama-4-scout | voyage3_test_nl_top_100 | 155 | 5346507 | 138038 | 0 | 0.4691 | 0.4691 |
+| ministral-14b | voyage3_test_nl_top_100 | 155 | 5609827 | 58659 | 0 | 1.0881 | 1.1337 |
+| ministral-3b | voyage3_test_nl_top_100 | 155 | 5609827 | 52364 | 0 | 0.4757 | 0.5662 |
+| ministral-8b | voyage3_test_nl_top_100 | 155 | 5609827 | 72000 | 0 | 0.8412 | 0.8523 |
+| mistral-large | voyage3_test_nl_top_100 | 155 | 5609827 | 65231 | 0 | 2.8796 | 2.9028 |
+| nemotron-3-super-120b-a12b | voyage3_test_nl_top_100 | 155 | 5611377 | 686083 | 673333 | 2.3009 | 2.3009 |
+| qwen3-235b-a22b | voyage3_test_nl_top_100 | 155 | 6341561 | 254664 | 0 | 0.6596 | 0.6596 |
+| qwen3-30b-a3b-instruct | voyage3_test_nl_top_100 | 155 | 6341561 | 126948 | 0 | 0.6722 | 0.6722 |
+| qwen3-next-80b-a3b-instruct | voyage3_test_nl_top_100 | 155 | 6341871 | 36596 | 0 | 1.0062 | 1.0062 |
+| qwen3.5-122b-a10b | voyage3_test_nl_top_100 | 155 | 5656685 | 1424733 | 1385500 | 5.1164 | 5.1164 |
+| qwen3.5-27b | voyage3_test_nl_top_100 | 155 | 5656685 | 825502 | 783407 | 2.3908 | 2.3908 |
+| qwen3.5-35b-a3b | voyage3_test_nl_top_100 | 155 | 5656424 | 1012645 | 944257 | 2.7276 | 2.7276 |
+| qwen3.5-397b-a17b | voyage3_test_nl_top_100 | 155 | 5656523 | 404473 | 360753 | 4.6412 | 4.6412 |
+| qwen3.5-9b | voyage3_test_nl_top_100 | 155 | 5656220 | 972924 | 893488 | 0.7116 | 0.7116 |
+| claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6929937 | 649234 | 268576 | 10.1761 | 10.1761 |
+| claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 6925442 | 365244 | 134820 | 26.2550 | 26.2550 |
+| deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 155 | 6087807 | 298898 | 263773 | 1.7776 | 1.7776 |
+| gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 460946 | 400650 | 2.8291 | 2.8680 |
+| gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 356579 | 297603 | 3.8707 | 3.9292 |
+| gemini-3.1-flash-lite | voyage3_test_nl_top_100_plus_gold | 155 | 5740633 | 132300 | 103431 | 1.6336 | 1.6336 |
+| gemini-3.1-pro | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 206848 | 166741 | 13.7440 | 13.9200 |
+| gemma-3-12b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 59079 | 0 | 0.2365 | 0.2365 |
+| gemma-3-27b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 54677 | 0 | 0.4822 | 0.4822 |
+| gemma-3-4b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5720328 | 215446 | 0 | 0.2460 | 0.2460 |
+| gemma-4-26b-a4b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5722808 | 848043 | 685038 | 1.0832 | 1.0832 |
+| gemma-4-31b-it | voyage3_test_nl_top_100_plus_gold | 155 | 5722808 | 255981 | 206234 | 0.9036 | 0.9036 |
+| glm-4.7-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5989827 | 163865 | 159915 | 0.4127 | 0.4246 |
+| glm-5 | voyage3_test_nl_top_100_plus_gold | 155 | 6003967 | 568579 | 541675 | 7.6770 | 7.6770 |
+| gpt-5-mini | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 278721 | 229248 | 1.9070 | 1.9085 |
+| gpt-5-nano | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 794387 | 748160 | 0.5877 | 0.5880 |
+| gpt-5.4 | voyage3_test_nl_top_100_plus_gold | 155 | 5404059 | 213047 | 171063 | 16.7059 | 16.7059 |
+| gpt-oss-120b | voyage3_test_nl_top_100_plus_gold | 155 | 5403749 | 120619 | 104197 | 0.8755 | 0.8755 |
+| gpt-oss-20b | voyage3_test_nl_top_100_plus_gold | 155 | 5403749 | 189116 | 187687 | 0.1886 | 0.1886 |
+| kimi-k2-thinking | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 701558 | 674155 | 5.7603 | 5.8102 |
+| kimi-k2.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 555929 | 546537 | 5.6814 | 5.7241 |
+| kimi-k2 | voyage3_test_nl_top_100_plus_gold | 155 | 6760558 | 39668 | 0 | 4.1555 | 4.1555 |
+| llama-3.3-70b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6272084 | 42148 | 0 | 4.4831 | 4.4831 |
+| llama-4-maverick | voyage3_test_nl_top_100_plus_gold | 155 | 5359745 | 146037 | 0 | 1.7695 | 1.7695 |
+| llama-4-scout | voyage3_test_nl_top_100_plus_gold | 155 | 5359524 | 184093 | 0 | 0.4840 | 0.4840 |
+| ministral-14b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 61277 | 0 | 1.1264 | 1.1369 |
+| ministral-3b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 54667 | 0 | 0.5626 | 0.5678 |
+| ministral-8b | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 74910 | 0 | 0.8467 | 0.8547 |
+| mistral-large | voyage3_test_nl_top_100_plus_gold | 155 | 5623281 | 67970 | 0 | 2.8906 | 2.9136 |
+| nemotron-3-super-120b-a12b | voyage3_test_nl_top_100_plus_gold | 155 | 5624831 | 608858 | 633898 | 2.2354 | 2.2354 |
+| qwen3-235b-a22b | voyage3_test_nl_top_100_plus_gold | 155 | 6357080 | 93989 | 0 | 0.6451 | 0.6451 |
+| qwen3-30b-a3b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6357080 | 247586 | 0 | 0.7100 | 0.7100 |
+| qwen3-next-80b-a3b-instruct | voyage3_test_nl_top_100_plus_gold | 155 | 6357390 | 43907 | 0 | 1.0195 | 1.0195 |
+| qwen3.5-122b-a10b | voyage3_test_nl_top_100_plus_gold | 155 | 5670512 | 1226129 | 1187501 | 4.6439 | 4.6439 |
+| qwen3.5-27b | voyage3_test_nl_top_100_plus_gold | 155 | 5670512 | 1062712 | 1018866 | 2.7636 | 2.7636 |
+| qwen3.5-35b-a3b | voyage3_test_nl_top_100_plus_gold | 155 | 5670251 | 958697 | 892701 | 2.6373 | 2.6373 |
+| qwen3.5-397b-a17b | voyage3_test_nl_top_100_plus_gold | 155 | 5670254 | 414292 | 368879 | 4.7468 | 4.7468 |
+| qwen3.5-9b | voyage3_test_nl_top_100_plus_gold | 155 | 5670047 | 1000175 | 864552 | 0.7170 | 0.7170 |
