@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bLLeQA Leaderboard</title>
+<meta name="description" content="Benchmark results for LLMs on grounded Belgian legal question answering in Dutch and French.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#1b1d23,#eceef2);--mute:light-dark(#5b6070,#a5abba);--line:light-dark(#dfe1e8,#333744);--soft:light-dark(#f4f5f8,#1f222a);--accent:light-dark(#a3182f,#ff8d9d);--bar:light-dark(#f6d9de,#57242e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header{padding-top:32px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 8px}
+p{max-width:72ch;margin:0 0 12px}
+a{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:16px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--accent);font-weight:650}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:var(--soft);padding:0}
+thead button{width:100%;background:none;border:0;padding:8px 12px;text-align:inherit;font-weight:600;cursor:pointer}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:500}
+td.main{font-weight:650;background:linear-gradient(to right,var(--bar) var(--w),transparent var(--w))}
+#note,#status,footer{color:var(--mute);font-size:15px}
+#status{margin:10px 0}
+dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;margin:0}
+dt{font-weight:600}dd{margin:0;max-width:72ch}
+footer{padding-block:32px}
+@media(max-width:600px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}th,td,thead button{padding-inline:8px}thead th{padding:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>bLLeQA Leaderboard</h1>
+<p>How well do language models answer Belgian legal questions in Dutch and French, and back their answers with the right articles of law?</p>
+<div class="links">
+<a href="https://openreview.net/forum?id=WBON1oFQ6d" target="_blank" rel="noopener">Paper</a>
+<a href="https://huggingface.co/datasets/clips/bLLeQA" target="_blank" rel="noopener">Dataset</a>
+<a href="https://github.com/nikolay-banar/blleqa" target="_blank" rel="noopener">Code</a>
+</div>
+</header>
+<main>
+<div class="tabs" id="tabs" role="group" aria-label="Metric"></div>
+<div class="controls">
+<label for="lang">Language<select id="lang"><option value="nl">Dutch</option><option value="fr">French</option></select></label>
+<label for="setup">Sources given to the model<select id="setup"></select></label>
+<label for="search">Find a model<input id="search" type="search" placeholder="e.g. qwen" autocomplete="off"></label>
+</div>
+<p id="note"></p>
+<div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p id="status" role="status">Loading results…</p>
+<h2>What the columns mean</h2>
+<dl id="defs"></dl>
+</main>
+<footer>Read from <a href="https://github.com/nikolay-banar/blleqa/tree/main/outputs/results_summary" target="_blank" rel="noopener">the result tables on GitHub</a>. New results can take about five minutes to appear.</footer>
+<script>
+{
+// The override is limited to localhost so that a link cannot make the public page show other data.
+const local = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('base');
+const BASE = local || 'https://raw.githubusercontent.com/nikolay-banar/blleqa/main/outputs/results_summary/';
+const FILES = ['correctness', 'faithfulness', 'citation', 'refusal', 'cost'];
+const SETUPS = {top_100: 'Top 100 retrieved', top_100_plus_gold: 'Top 100 retrieved + gold', only_gold: 'Gold articles only'};
+const pct = v => (v * 100).toFixed(1), num = v => v.toFixed(2), int = v => v.toLocaleString('en-US'), usd = v => '$' + v.toFixed(2);
+
+// [column in the .md file, label, format, explanation]; the first column of a view is its default ranking.
+const C = {
+  acc: ['BinAccCorrected', 'Accuracy %', pct, 'Share of questions handled correctly: the LLM judge gave the answer at least 4 out of 5. A justified refusal counts as correct and an unjustified one as wrong.'],
+  faith: ['RagasFaithCorrected', 'Faithfulness %', pct, 'How far the answer is supported by the articles it cites (RAGAS). A justified refusal counts as 100% and an unjustified one as 0%.'],
+  citf: ['CitF1', 'Citation F1 %', pct, 'Balance of citation precision and recall against the gold articles.'],
+  reff: ['RefF1', 'Refusal F1 %', pct, 'Balance of refusal precision and recall.'],
+  cost: ['CostUSD', 'Cost', usd, 'What OpenRouter charged to generate the saved answers for the whole test set, in US dollars. Excludes judge calls and failed attempts. Prices depend on the provider, the date and caching.'],
+};
+const VIEWS = {
+  overview: {label: 'Overview', files: FILES, cols: [C.acc, C.faith, C.citf, C.reff, C.cost]},
+  correctness: {label: 'Correctness', cols: [C.acc,
+    ['ScoreMeanCorrected', 'Mean score (1–5)', num, 'Average judge score. A justified refusal counts as 5 and an unjustified one as 1.'],
+    ['CorrectAnswers', 'Correct answers %', pct, 'Answered, with a judge score of at least 4.'],
+    ['NonCorrect', 'Flawed answers %', pct, 'Answered, but with a judge score below 4 or no score.'],
+    ['CorrectRefusals', 'Justified refusals %', pct, 'Refused when a gold article was missing from the sources.'],
+    ['IncorrectRefusals', 'Unjustified refusals %', pct, 'Refused although all gold articles were in the sources.'],
+    ['BinAcc', 'Accuracy, uncorrected %', pct, 'Accuracy from the raw judge scores, without the refusal rule.'],
+    ['ScoreMean', 'Mean score, uncorrected', num, 'Average of the raw judge scores, without the refusal rule.'],
+    ['Cov', 'Coverage %', pct, 'Share of questions the judge could score.']]},
+  faithfulness: {label: 'Faithfulness', cols: [C.faith,
+    ['RagasFaith', 'Faithfulness, uncorrected %', pct, 'Faithfulness without the refusal rule.'],
+    ['RagasCov', 'Coverage %', pct, 'Share of answers that could be scored.']]},
+  citation: {label: 'Citations', cols: [C.citf,
+    ['CitPr', 'Precision %', pct, 'Share of cited articles that are gold articles.'],
+    ['CitRec', 'Recall %', pct, 'Share of gold articles that were cited.']]},
+  refusal: {label: 'Refusals', cols: [C.reff,
+    ['RefPr', 'Refusal precision %', pct, 'Share of refusals that were justified.'],
+    ['RefRec', 'Refusal recall %', pct, 'Share of questions with missing gold articles that the model refused.'],
+    ['RefRate', 'Refusal rate %', pct, 'Share of all questions the model refused.'],
+    ['F1-macro', 'Macro F1 %', pct, 'Average of the F1 for refusing and the F1 for answering.'],
+    ['NonRefRPr', 'Answering precision %', pct, 'Share of answered questions that should have been answered.'],
+    ['NonRefRRec', 'Answering recall %', pct, 'Share of answerable questions that were answered.'],
+    ['NonRefRF1', 'Answering F1 %', pct, 'Balance of answering precision and recall.']]},
+  cost: {label: 'Cost', cols: [C.cost,
+    ['InputTokens', 'Input tokens', int, 'Prompt tokens over the whole test set, sources included.'],
+    ['OutputTokens', 'Output tokens', int, 'Generated tokens as reported by the provider.'],
+    ['ReasoningTokens', 'Reasoning tokens', int, 'Thinking tokens as reported by the provider. Providers count these differently.'],
+    ['Answers', 'Answers', int, 'Number of questions answered in the run.']]},
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const setupKey = s => s.replace(/^.*?_test_(nl|fr)_/, '');
+const cache = {};
+const state = {view: 'overview', sort: null, desc: true};
+
+function parse(md) {
+  const lines = md.split('\n').filter(l => l.trim().startsWith('|'))
+    .map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+  const head = lines[0] || [];
+  if (!head.includes('Model') || !head.includes('Setup')) throw new Error('unexpected table format');
+  return lines.slice(2).map(r => Object.fromEntries(head.map((h, i) =>
+    [h, h === 'Model' ? r[i] : h === 'Setup' ? setupKey(r[i]) : r[i] ? Number(r[i]) : NaN])));
+}
+// Resolves to {rows} or {error}; one missing table must not break the others.
+function load(file, lang) {
+  const name = `${file}_${lang}.md`;
+  return cache[name] ??= fetch(BASE + name)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(t => ({rows: parse(t)}))
+    .catch(e => { delete cache[name]; return {error: `${name} could not be loaded (${e.message}).`}; });
+}
+
+let run = 0;
+async function draw() {
+  const mine = ++run, view = VIEWS[state.view], lang = $('lang').value;
+  const loaded = await Promise.all((view.files || [state.view]).map(f => load(f, lang)));
+  if (mine !== run) return;   // a newer selection has replaced this one
+  const errors = loaded.filter(l => l.error).map(l => l.error);
+  const all = loaded.flatMap(l => l.rows || []);
+
+  const found = [...new Set(all.map(r => r.Setup))], order = Object.keys(SETUPS);
+  found.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+  const wanted = $('setup').value || 'top_100';
+  if (found.length) {
+    $('setup').replaceChildren(...found.map(s => { const o = el('option', SETUPS[s] || s); o.value = s; return o; }));
+    $('setup').value = found.includes(wanted) ? wanted : found[0];
+  }
+  const setup = $('setup').value, hasGold = setup === 'only_gold' || setup === 'top_100_plus_gold';
+
+  const cols = view.cols.filter(c => !(state.view === 'overview' && c === C.reff && hasGold));
+  const models = {};
+  for (const r of all) if (r.Setup === setup) Object.assign(models[r.Model] ??= {}, r);
+  // Models whose values are all nan have not been evaluated yet.
+  let rows = Object.values(models).filter(r => cols.some(c => c !== C.cost && Number.isFinite(r[c[0]])) || (state.view === 'cost' && Number.isFinite(r.CostUSD)));
+  const total = rows.length, q = $('search').value.trim().toLowerCase();
+  rows = rows.filter(r => r.Model.toLowerCase().includes(q));
+
+  const key = state.sort === 'Model' || cols.some(c => c[0] === state.sort) ? state.sort : cols[0][0];
+  rows.sort((a, b) => {
+    if (key === 'Model') return a.Model.localeCompare(b.Model) * (state.desc ? -1 : 1);
+    const x = a[key], y = b[key], fx = Number.isFinite(x), fy = Number.isFinite(y);
+    if (!fx || !fy) return fy - fx || a.Model.localeCompare(b.Model);   // missing values always last
+    return (state.desc ? y - x : x - y) || a.Model.localeCompare(b.Model);
+  });
+
+  const tr = el('tr');
+  for (const [id, label, , help] of [['Model', 'Model'], ...cols]) {
+    const th = el('th'), on = id === key, b = el('button', label + (on ? (state.desc ? ' ↓' : ' ↑') : ''));
+    th.scope = 'col';
+    if (on) th.ariaSort = state.desc ? 'descending' : 'ascending';
+    if (help) b.title = help;
+    b.dataset.sort = id;
+    b.onclick = () => {
+      state.desc = on ? !state.desc : id !== 'Model';
+      state.sort = id;
+      draw().then(() => document.querySelector(`[data-sort="${id}"]`)?.focus());
+    };
+    th.append(b); tr.append(th);
+  }
+  $('head').replaceChildren(tr);
+  const max = Math.max(...rows.map(r => r[key]).filter(Number.isFinite), 0);
+  $('body').replaceChildren(...rows.map(r => {
+    const line = el('tr'), name = el('th', r.Model);
+    name.scope = 'row'; line.append(name);
+    for (const [id, , fmt] of cols) {
+      const ok = Number.isFinite(r[id]), td = el('td', ok ? fmt(r[id]) : '–', id === key ? 'main' : '');
+      if (id === key) td.style.setProperty('--w', (ok && max ? r[id] / (fmt === pct ? 1 : max) * 100 : 0) + '%');
+      line.append(td);
+    }
+    return line;
+  }));
+  $('wrap').hidden = !total;
+  $('defs').replaceChildren(...cols.flatMap(c => [el('dt', c[1]), el('dd', c[3])]));
+  $('note').textContent = state.view === 'refusal' && hasGold
+    ? 'With these sources every gold article is present, so a refusal is never justified. Only the refusal rate and answering recall are informative here.'
+    : {top_100: 'The model gets the 100 articles found by the retriever. Some gold articles may be missing, and then it should refuse.',
+       top_100_plus_gold: 'The model gets the 100 retrieved articles plus any gold articles the retriever missed.',
+       only_gold: 'The model gets only the gold articles, as if retrieval were perfect.'}[setup] || '';
+  $('status').textContent = [`${rows.length} of ${total} models shown. “–” means not evaluated yet.`, ...errors].join(' ');
+}
+
+for (const [id, v] of Object.entries(VIEWS)) {
+  const b = el('button', v.label);
+  b.type = 'button'; b.setAttribute('aria-pressed', id === state.view);
+  b.onclick = () => {
+    for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
+    state.view = id; state.sort = null; state.desc = id !== 'cost'; draw();   // cheapest first
+  };
+  $('tabs').append(b);
+}
+$('lang').onchange = $('setup').onchange = $('search').oninput = draw;
+draw();
+}
+</script>
+</body>
+</html>
