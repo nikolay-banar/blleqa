@@ -276,6 +276,15 @@ def run_correctness_evaluation(
     raw_scores_by_id = dict(merged_run["scores"])
     corrected_scores = dict(raw_scores_by_id)
     corrected_scores.update(forced_scores)
+    # Answers without text are not sent to the judge, but they count as wrong.
+    empty_ids = [
+        qid
+        for qid in query_by_qid
+        if qid in prediction_text_by_qid and not prediction_text_by_qid[qid].strip()
+    ]
+    for qid in empty_ids:
+        raw_scores_by_id[qid] = 1.0
+        corrected_scores[qid] = 1.0
     failed_eval_ids = [
         case_id for case_id in merged_run["failed_eval_ids"] if case_id not in forced_scores
     ]
@@ -298,7 +307,7 @@ def run_correctness_evaluation(
         "evaluation_reasons": evaluation_reasons,
     }
 
-    row_ids = [str(row["id"]) for row in all_rows]
+    row_ids = [str(row["id"]) for row in all_rows] + empty_ids
     result["by_id"] = _build_correctness_by_id(
         row_ids=row_ids,
         raw_scores_by_id=raw_scores_by_id,

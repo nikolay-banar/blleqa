@@ -1,4 +1,4 @@
 {
     "name":  "qwen/qwen3.8-27b",
-    "providers": ["akashml/bf16"]
+    "providers": ["akashml/bf16", "crusoe/bf16"]
 }

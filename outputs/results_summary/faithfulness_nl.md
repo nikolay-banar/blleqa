@@ -111,6 +111,7 @@
 | qwen3.8-flash | voyage3_test_nl_top_100 | nan | nan | nan |
 | ripple-65b-preview | voyage3_test_nl_top_100 | 0.9282 | 0.8791 | 1 |
 | step-3.7-flash | voyage3_test_nl_top_100 | 0.8694 | 0.8436 | 1 |
+| ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 0.9262 | 0.8939 | 1 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.9265 | 0.8362 | 1 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.9656 | 0.843 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 0.948 | 0.9036 | 1 |

@@ -113,6 +113,7 @@
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 155 | 6566166 | 252916 | 95054 | 0.4847 | 0.4850 |
 | ripple-65b-preview | voyage3_test_nl_top_100 | 155 | 7424164 | 616526 | 541811 | 1.8171 | 1.8508 |
 | step-3.7-flash | voyage3_test_nl_top_100 | 155 | 6947995 | 518369 | 0 | 1.9674 | 1.9857 |
+| ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 155 | 6582596 | 326335 | 260444 | 0.6569 | 0.6569 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 7546830 | 611815 | 243180 | 10.6059 | 10.6059 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 12050280 | 497462 | 343049 | 2.3043 | 2.3043 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 7542335 | 340604 | 109355 | 27.7361 | 27.7361 |
