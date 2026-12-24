@@ -2,7 +2,10 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 0.2323 | 0.4343 | 0 | 0 | 0 | 1 | 0.7677 | 0.8686 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 0.2839 | 0.4173 | 0 | 0 | 0 | 1 | 0.7161 | 0.8346 |
+| claude-opus-5.6-cli | voyage3_test_nl_only_gold | 0.1935 | 0.4464 | 0 | 0 | 0 | 1 | 0.8065 | 0.8929 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 0.1161 | 0.4692 | 0 | 0 | 0 | 1 | 0.8839 | 0.9384 |
+| claude-sonnet-5.5-cli | voyage3_test_nl_only_gold | 0.1806 | 0.4504 | 0 | 0 | 0 | 1 | 0.8194 | 0.9007 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_only_gold | 0.2516 | 0.428 | 0 | 0 | 0 | 1 | 0.7484 | 0.8561 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
 | deepseek-v4.1-flash-1214 | voyage3_test_nl_only_gold | 0.2516 | 0.428 | 0 | 0 | 0 | 1 | 0.7484 | 0.8561 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 0.1742 | 0.4523 | 0 | 0 | 0 | 1 | 0.8258 | 0.9046 |
@@ -80,6 +83,8 @@
 | gpt-5.4 | voyage3_test_nl_top_100 | 0.2323 | 0.7075 | 0.6389 | 0.5111 | 0.5679 | 0.8151 | 0.8818 | 0.8472 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 0.1097 | 0.5565 | 0.5294 | 0.2 | 0.2903 | 0.7391 | 0.9273 | 0.8226 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 0.1742 | 0.5296 | 0.3704 | 0.2222 | 0.2778 | 0.7266 | 0.8455 | 0.7815 |
+| hy4.1-flash | voyage3_test_nl_top_100 | 0.0903 | 0.6546 | 0.9286 | 0.2889 | 0.4407 | 0.773 | 0.9909 | 0.8685 |
+| intellect-4 | voyage3_test_nl_top_100 | 0.0581 | 0.5515 | 0.7778 | 0.1556 | 0.2593 | 0.7397 | 0.9818 | 0.8438 |
 | kimi-k2-thinking | voyage3_test_nl_top_100 | 0.1355 | 0.6343 | 0.6667 | 0.3111 | 0.4242 | 0.7687 | 0.9364 | 0.8443 |
 | kimi-k2.5 | voyage3_test_nl_top_100 | 0.1871 | 0.6805 | 0.6552 | 0.4222 | 0.5135 | 0.7937 | 0.9091 | 0.8475 |
 | granite-4.2-8b | voyage3_test_nl_top_100 | 0.1097 | 0.5565 | 0.5294 | 0.2 | 0.2903 | 0.7391 | 0.9273 | 0.8226 |
@@ -118,6 +123,7 @@
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.1355 | 0.4637 | 0 | 0 | 0 | 1 | 0.8645 | 0.9273 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 0.0516 | 0.4868 | 0 | 0 | 0 | 1 | 0.9484 | 0.9735 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100_plus_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 0.0452 | 0.4884 | 0 | 0 | 0 | 1 | 0.9548 | 0.9769 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 0.0387 | 0.4901 | 0 | 0 | 0 | 1 | 0.9613 | 0.9803 |
 | gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 0.0645 | 0.4833 | 0 | 0 | 0 | 1 | 0.9355 | 0.9667 |

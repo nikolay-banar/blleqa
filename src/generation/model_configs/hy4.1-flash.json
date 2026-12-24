@@ -1,0 +1,4 @@
+{
+    "name": "tencent/hy4.1-flash",
+    "providers": ["tencent/fp8"]
+}

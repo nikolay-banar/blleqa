@@ -2,8 +2,12 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 1 | 3.1032 | 3.1032 | 0.4645 | 0.4645 | 0.4645 | 0.3032 | 0 | 0.2323 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 1 | 3.1097 | 3.1097 | 0.5032 | 0.5032 | 0.5032 | 0.2129 | 0 | 0.2839 |
+| claude-opus-5.6-cli | voyage3_test_nl_only_gold | 1 | 3.5419 | 3.5419 | 0.6065 | 0.6065 | 0.6065 | 0.2 | 0 | 0.1935 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 1 | 3.6387 | 3.6129 | 0.6065 | 0.6 | 0.6 | 0.2839 | 0 | 0.1161 |
+| claude-sonnet-5.5-cli | voyage3_test_nl_only_gold | 1 | 3.4129 | 3.4129 | 0.5677 | 0.5677 | 0.5677 | 0.2516 | 0 | 0.1806 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_only_gold | 1 | 3.3806 | 3.3806 | 0.5871 | 0.5871 | 0.5871 | 0.1613 | 0 | 0.2516 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 1 | 3.2258 | 3.1161 | 0.3935 | 0.3806 | 0.3806 | 0.5226 | 0 | 0.0968 |
+| deepseek-v4.1-flash-1214 | voyage3_test_nl_only_gold | 1 | 2.9742 | 2.9742 | 0.4452 | 0.4452 | 0.4452 | 0.3032 | 0 | 0.2516 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 1 | 3.2581 | 3.2581 | 0.4839 | 0.4839 | 0.4839 | 0.3419 | 0 | 0.1742 |
 | gemini-3-flash | voyage3_test_nl_only_gold | 1 | 3.3677 | 3.3677 | 0.529 | 0.529 | 0.529 | 0.3097 | 0 | 0.1613 |
 | gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 1 | 3.0516 | 3.0516 | 0.4258 | 0.4258 | 0.4258 | 0.3677 | 0 | 0.2065 |
@@ -29,6 +33,8 @@
 | ministral-14b | voyage3_test_nl_only_gold | 1 | 3.4194 | 3.4 | 0.5097 | 0.5032 | 0.5032 | 0.4774 | 0 | 0.0194 |
 | ministral-3b | voyage3_test_nl_only_gold | 1 | 2.8774 | 2.6258 | 0.3226 | 0.2903 | 0.2903 | 0.5355 | 0 | 0.1742 |
 | ministral-8b | voyage3_test_nl_only_gold | 1 | 3.2839 | 3.2839 | 0.4516 | 0.4516 | 0.4516 | 0.5484 | 0 | 0 |
+| mistral-5-flash | voyage3_test_nl_only_gold | 1 | 3.0645 | 3.0645 | 0.471 | 0.471 | 0.471 | 0.271 | 0 | 0.2581 |
+| mistral-5-nano | voyage3_test_nl_only_gold | 1 | 2.9226 | 2.9226 | 0.4129 | 0.4129 | 0.4129 | 0.3226 | 0 | 0.2645 |
 | mistral-large | voyage3_test_nl_only_gold | 1 | 3.6 | 3.5419 | 0.5935 | 0.5871 | 0.5871 | 0.3484 | 0 | 0.0645 |
 | muse-glimmer-30b | voyage3_test_nl_only_gold | 1 | 2.7226 | 2.7032 | 0.3484 | 0.3419 | 0.3419 | 0.2903 | 0 | 0.3677 |
 | nemotron-3-super-120b-a12b | voyage3_test_nl_only_gold | 1 | 2.3484 | 2.3484 | 0.1161 | 0.1161 | 0.1161 | 0.6968 | 0 | 0.1871 |
@@ -77,6 +83,8 @@
 | gpt-5.4 | voyage3_test_nl_top_100 | 1 | 3.3613 | 3.9548 | 0.5871 | 0.7355 | 0.5871 | 0.1806 | 0.1484 | 0.0839 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 1 | 2.871 | 3.1032 | 0.3419 | 0.4 | 0.3419 | 0.5484 | 0.0581 | 0.0516 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 1 | 2.4968 | 2.7548 | 0.1935 | 0.2581 | 0.1935 | 0.6323 | 0.0645 | 0.1097 |
+| hy4.1-flash | voyage3_test_nl_top_100 | 1 | 3.6194 | 3.9548 | 0.6452 | 0.729 | 0.6452 | 0.2645 | 0.0839 | 0.0065 |
+| intellect-4 | voyage3_test_nl_top_100 | 1 | 3.8968 | 4.0774 | 0.7161 | 0.7613 | 0.7161 | 0.2258 | 0.0452 | 0.0129 |
 | kimi-k2-thinking | voyage3_test_nl_top_100 | 1 | 3.3613 | 3.7226 | 0.529 | 0.6194 | 0.529 | 0.3355 | 0.0903 | 0.0452 |
 | kimi-k2.5 | voyage3_test_nl_top_100 | 1 | 3.2387 | 3.729 | 0.4581 | 0.5806 | 0.4581 | 0.3548 | 0.1226 | 0.0645 |
 | granite-4.2-8b | voyage3_test_nl_top_100 | 1 | 2.3742 | 2.6065 | 0.1871 | 0.2452 | 0.1871 | 0.7032 | 0.0581 | 0.0516 |
@@ -115,6 +123,7 @@
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 1 | 3.4065 | 3.4065 | 0.5355 | 0.5355 | 0.5355 | 0.3677 | 0 | 0.0968 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 1 | 3.6 | 3.6 | 0.6387 | 0.6387 | 0.6387 | 0.2258 | 0 | 0.1355 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 1 | 4.0452 | 4.0387 | 0.7548 | 0.7548 | 0.7548 | 0.1935 | 0 | 0.0516 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100_plus_gold | 1 | 4.0194 | 4.0194 | 0.7484 | 0.7484 | 0.7484 | 0.1548 | 0 | 0.0968 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 1 | 3.4 | 3.3806 | 0.4903 | 0.4903 | 0.4903 | 0.4645 | 0 | 0.0452 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 1 | 3.7871 | 3.7806 | 0.6452 | 0.6452 | 0.6452 | 0.3161 | 0 | 0.0387 |
 | gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 1 | 3.8387 | 3.8387 | 0.7032 | 0.7032 | 0.7032 | 0.2323 | 0 | 0.0645 |

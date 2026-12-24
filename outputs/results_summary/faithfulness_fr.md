@@ -2,7 +2,9 @@
 | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 0.8949 | 0.7336 | 1 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 0.9479 | 0.735 | 1 |
+| claude-opus-5.6-cli | voyage3_test_nl_only_gold | 0.9361 | 0.7942 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 0.9248 | 0.8345 | 1 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_only_gold | 0.9194 | 0.7452 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 0.8956 | 0.7361 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 0.9175 | 0.7691 | 1 |
 | gemini-3-flash | voyage3_test_nl_only_gold | 0.9192 | 0.7838 | 1 |
@@ -48,6 +50,7 @@
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 0.9621 | 0.9492 | 1 |
 | claude-sonnet-5.5-cli | voyage3_test_nl_top_100 | 0.9696 | 0.976 | 1 |
 | claude-sonnet-5.6-cli | voyage3_test_nl_top_100 | 0.9481 | 0.9546 | 1 |
+| daisyrose-27b | voyage3_test_nl_top_100 | 0.9624 | 0.9433 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 0.9291 | 0.9121 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 0.9342 | 0.9407 | 1 |
 | gemini-3-flash | voyage3_test_nl_top_100 | 0.9814 | 0.962 | 1 |
@@ -86,10 +89,12 @@
 | qwen3.5-35b-a3b | voyage3_test_nl_top_100 | 0.9445 | 0.9152 | 1 |
 | qwen3.5-397b-a17b | voyage3_test_nl_top_100 | 0.9671 | 0.9607 | 1 |
 | qwen3.5-9b | voyage3_test_nl_top_100 | 0.9004 | 0.8617 | 1 |
+| qwen3.8-27b | voyage3_test_nl_top_100 | 0.9536 | 0.9536 | 1 |
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 0.9713 | 0.9584 | 1 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.9502 | 0.8792 | 1 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.9782 | 0.875 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 0.9714 | 0.9391 | 1 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100_plus_gold | 0.9824 | 0.8856 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 0.9288 | 0.8403 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 0.8942 | 0.8749 | 1 |
 | gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 0.9719 | 0.9074 | 1 |

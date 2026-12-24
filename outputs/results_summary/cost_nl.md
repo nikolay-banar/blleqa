@@ -2,7 +2,10 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 392516 | 759580 | 277187 | 4.1904 | 4.1904 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 155 | 730836 | 260461 | 170864 | 0.2033 | 0.2033 |
+| claude-opus-5.6-cli | voyage3_test_nl_only_gold | 155 | 674109 | 107624 | 6712 | 4.8489 | 4.8489 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 155 | 388021 | 125214 | 44334 | 3.0423 | 3.0423 |
+| claude-sonnet-5.5-cli | voyage3_test_nl_only_gold | 155 | 788574 | 94512 | 5916 | 2.5223 | 2.5223 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_only_gold | 155 | 674718 | 106553 | 12793 | 2.4150 | 2.4150 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 155 | 309673 | 39316 | 0 | 0.1159 | 0.1159 |
 | deepseek-v4.1-flash-1214 | voyage3_test_nl_only_gold | 155 | 322732 | 124063 | 96040 | 0.0612 | 0.0681 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 155 | 304799 | 168339 | 128758 | 0.5123 | 0.5123 |
@@ -80,6 +83,8 @@
 | gpt-5.4 | voyage3_test_nl_top_100 | 155 | 5666254 | 189438 | 149493 | 6.4992 | 17.0072 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 155 | 5665944 | 119994 | 101561 | 0.3566 | 0.3566 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 155 | 5665944 | 185740 | 180199 | 0.1960 | 0.1960 |
+| hy4.1-flash | voyage3_test_nl_top_100 | 155 | 7382056 | 1439039 | 1339322 | 0.4334 | 0.4606 |
+| intellect-4 | voyage3_test_nl_top_100 | 155 | 6947685 | 784463 | 624530 | 0.9164 | 1.0070 |
 | kimi-k2-thinking | voyage3_test_nl_top_100 | 155 | 7713955 | 793398 | 733311 | 6.5713 | 6.6119 |
 | kimi-k2.5 | voyage3_test_nl_top_100 | 155 | 7714431 | 583583 | 554824 | 6.3208 | 6.3591 |
 | granite-4.2-8b | voyage3_test_nl_top_100 | 155 | 7444187 | 43842 | 8323 | 0.4356 | 0.4532 |
@@ -117,6 +122,7 @@
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 7546830 | 611815 | 243180 | 10.6059 | 10.6059 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 12050280 | 497462 | 343049 | 2.3043 | 2.3043 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 7542335 | 340604 | 109355 | 27.7361 | 27.7361 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100_plus_gold | 155 | 10696420 | 213505 | 52388 | 23.5279 | 23.5279 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 155 | 6963830 | 509772 | 444227 | 2.0332 | 2.0332 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 155 | 6589907 | 504818 | 431130 | 3.1442 | 3.2390 |
 | gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 155 | 6589907 | 402587 | 336676 | 4.0632 | 4.5027 |

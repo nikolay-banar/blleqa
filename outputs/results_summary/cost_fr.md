@@ -2,7 +2,10 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 364030 | 633395 | 249646 | 3.5310 | 3.5310 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 155 | 614139 | 232131 | 155516 | 0.1775 | 0.1775 |
+| claude-opus-5.6-cli | voyage3_test_nl_only_gold | 155 | 602769 | 96847 | 6204 | 4.3480 | 4.3480 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 155 | 359535 | 120863 | 44675 | 2.8916 | 2.8916 |
+| claude-sonnet-5.5-cli | voyage3_test_nl_only_gold | 155 | 707410 | 90823 | 6241 | 2.3230 | 2.3230 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_only_gold | 155 | 603386 | 99316 | 11328 | 2.1999 | 2.1999 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 155 | 274738 | 109634 | 86068 | 0.1441 | 0.1441 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 155 | 267024 | 155031 | 121650 | 0.4644 | 0.4677 |
 | gemini-3-flash | voyage3_test_nl_only_gold | 155 | 267024 | 295330 | 194107 | 1.0195 | 1.0195 |
@@ -29,6 +32,7 @@
 | ministral-14b | voyage3_test_nl_only_gold | 155 | 264790 | 44731 | 0 | 0.0531 | 0.0619 |
 | ministral-3b | voyage3_test_nl_only_gold | 155 | 264790 | 37255 | 0 | 0.0257 | 0.0302 |
 | ministral-8b | voyage3_test_nl_only_gold | 155 | 264790 | 43905 | 0 | 0.0395 | 0.0463 |
+| mistral-5-flash | voyage3_test_nl_only_gold | 155 | 264593 | 66203 | 40901 | 0.0476 | 0.0476 |
 | mistral-5-nano | voyage3_test_nl_only_gold | 155 | 264593 | 66531 | 46642 | 0.0239 | 0.0239 |
 | mistral-large | voyage3_test_nl_only_gold | 155 | 264790 | 44157 | 0 | 0.1773 | 0.1986 |
 | nemotron-3-super-120b-a12b | voyage3_test_nl_only_gold | 155 | 266340 | 152939 | 159111 | 0.2175 | 0.2175 |
@@ -49,6 +53,7 @@
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 155 | 6908182 | 349112 | 118497 | 25.9612 | 25.9612 |
 | claude-sonnet-5.5-cli | voyage3_test_nl_top_100 | 155 | 10451582 | 122683 | 8197 | 22.1300 | 22.1300 |
 | claude-sonnet-5.6-cli | voyage3_test_nl_top_100 | 155 | 9193895 | 204672 | 52956 | 20.4345 | 20.4345 |
+| daisyrose-27b | voyage3_test_nl_top_100 | 155 | 5656220 | 317936 | 222411 | 1.8931 | 1.9227 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 155 | 6072879 | 277322 | 242371 | 1.8252 | 1.8252 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 500893 | 441499 | 2.9268 | 2.9638 |
 | gemini-3-flash | voyage3_test_nl_top_100 | 155 | 5705284 | 379460 | 322338 | 3.7989 | 3.9910 |
@@ -87,10 +92,12 @@
 | qwen3.5-35b-a3b | voyage3_test_nl_top_100 | 155 | 5656424 | 1012645 | 944257 | 2.7276 | 2.7276 |
 | qwen3.5-397b-a17b | voyage3_test_nl_top_100 | 155 | 5656523 | 404473 | 360753 | 4.6412 | 4.6412 |
 | qwen3.5-9b | voyage3_test_nl_top_100 | 155 | 5656220 | 972924 | 893488 | 0.7116 | 0.7116 |
+| qwen3.8-27b | voyage3_test_nl_top_100 | 155 | 5656220 | 318779 | 225173 | 2.0433 | 2.0516 |
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 155 | 5658235 | 260581 | 114043 | 0.4333 | 0.4333 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6929937 | 649234 | 268576 | 10.1761 | 10.1761 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 8957754 | 455209 | 324065 | 1.4058 | 1.4058 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 155 | 6925442 | 365244 | 134820 | 26.2550 | 26.2550 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100_plus_gold | 155 | 9249313 | 211386 | 53222 | 20.6125 | 20.6125 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 155 | 6087807 | 298898 | 263773 | 1.7776 | 1.7776 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 460946 | 400650 | 2.8291 | 2.8680 |
 | gemini-3-flash | voyage3_test_nl_top_100_plus_gold | 155 | 5718933 | 356579 | 297603 | 3.8707 | 3.9292 |
