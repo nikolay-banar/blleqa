@@ -1,0 +1,5 @@
+{
+    "name": "ricursiveai/ripple-65b-preview",
+    "providers": ["together"],
+    "max_completion_tokens": 21000
+}

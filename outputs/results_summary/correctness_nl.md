@@ -109,6 +109,7 @@
 | qwen3.8-27b | voyage3_test_nl_top_100 | 1 | 3.7806 | 4.0129 | 0.671 | 0.729 | 0.671 | 0.2452 | 0.0581 | 0.0258 |
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 1 | 3.8903 | 4.2258 | 0.7419 | 0.8258 | 0.7419 | 0.1419 | 0.0839 | 0.0323 |
 | qwen3.8-flash | voyage3_test_nl_top_100 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+| ripple-65b-preview | voyage3_test_nl_top_100 | 1 | 3.2065 | 3.6903 | 0.4903 | 0.6129 | 0.4903 | 0.3226 | 0.1226 | 0.0645 |
 | step-3.7-flash | voyage3_test_nl_top_100 | 1 | 3.0968 | 3.4323 | 0.4129 | 0.4968 | 0.4129 | 0.4645 | 0.0839 | 0.0387 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 1 | 3.4065 | 3.4065 | 0.5355 | 0.5355 | 0.5355 | 0.3677 | 0 | 0.0968 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 1 | 3.6 | 3.6 | 0.6387 | 0.6387 | 0.6387 | 0.2258 | 0 | 0.1355 |
