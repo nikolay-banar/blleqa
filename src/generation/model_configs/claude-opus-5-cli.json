@@ -1,0 +1,5 @@
+{
+    "name": "claude-opus-5",
+    "runner": "claude",
+    "usd_per_mtok": {"input": 5.00, "output": 25.00}
+}

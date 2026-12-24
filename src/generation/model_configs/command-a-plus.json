@@ -1,0 +1,4 @@
+{
+    "name": "cohere/command-a-plus",
+    "providers": ["cohere/fp8"]
+}

@@ -1,6 +1,7 @@
 | Model | Setup | RagasFaith | RagasFaithCorrected | RagasCov |
 | --- | --- | --- | --- | --- |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 0.8949 | 0.7336 | 1 |
+| claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 0.9479 | 0.735 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_only_gold | 0.9248 | 0.8345 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_only_gold | 0.8956 | 0.7361 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_only_gold | 0.9175 | 0.7691 | 1 |
@@ -38,9 +39,15 @@
 | qwen3.5-35b-a3b | voyage3_test_nl_only_gold | 0.8832 | 0.6897 | 1 |
 | qwen3.5-397b-a17b | voyage3_test_nl_only_gold | 0.9071 | 0.7071 | 1 |
 | qwen3.5-9b | voyage3_test_nl_only_gold | 0.89 | 0.7287 | 1 |
+| qwen4-35b-a3b | voyage3_test_nl_only_gold | 0.9578 | 0.7836 | 1 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100 | 0.9017 | 0.9017 | 1 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100 | 0.9657 | 0.9463 | 1 |
+| claude-opus-5-cli | voyage3_test_nl_top_100 | 0.9615 | 0.9679 | 1 |
+| claude-opus-5.5-cli | voyage3_test_nl_top_100 | 0.9794 | 0.9729 | 1 |
+| claude-opus-5.6-cli | voyage3_test_nl_top_100 | 0.9541 | 0.967 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100 | 0.9621 | 0.9492 | 1 |
+| claude-sonnet-5.5-cli | voyage3_test_nl_top_100 | 0.9696 | 0.976 | 1 |
+| claude-sonnet-5.6-cli | voyage3_test_nl_top_100 | 0.9481 | 0.9546 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100 | 0.9291 | 0.9121 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100 | 0.9342 | 0.9407 | 1 |
 | gemini-3-flash | voyage3_test_nl_top_100 | 0.9814 | 0.962 | 1 |
@@ -67,6 +74,8 @@
 | ministral-14b | voyage3_test_nl_top_100 | 0.7692 | 0.7794 | 1 |
 | ministral-3b | voyage3_test_nl_top_100 | 0.627 | 0.5239 | 1 |
 | ministral-8b | voyage3_test_nl_top_100 | 0.7346 | 0.7346 | 1 |
+| mistral-5-flash | voyage3_test_nl_top_100 | 0.9636 | 0.9571 | 1 |
+| mistral-5-nano | voyage3_test_nl_top_100 | 0.908 | 0.908 | 1 |
 | mistral-large | voyage3_test_nl_top_100 | 0.8504 | 0.8504 | 1 |
 | nemotron-3-super-120b-a12b | voyage3_test_nl_top_100 | 0.7298 | 0.6653 | 1 |
 | qwen3-235b-a22b | voyage3_test_nl_top_100 | 0.8647 | 0.8518 | 1 |
@@ -77,7 +86,9 @@
 | qwen3.5-35b-a3b | voyage3_test_nl_top_100 | 0.9445 | 0.9152 | 1 |
 | qwen3.5-397b-a17b | voyage3_test_nl_top_100 | 0.9671 | 0.9607 | 1 |
 | qwen3.5-9b | voyage3_test_nl_top_100 | 0.9004 | 0.8617 | 1 |
+| qwen4-35b-a3b | voyage3_test_nl_top_100 | 0.9713 | 0.9584 | 1 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.9502 | 0.8792 | 1 |
+| claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.9782 | 0.875 | 1 |
 | claude-sonnet-4.6 | voyage3_test_nl_top_100_plus_gold | 0.9714 | 0.9391 | 1 |
 | deepseek-v3.2 | voyage3_test_nl_top_100_plus_gold | 0.9288 | 0.8403 | 1 |
 | gemini-2.5-flash | voyage3_test_nl_top_100_plus_gold | 0.8942 | 0.8749 | 1 |
@@ -115,3 +126,4 @@
 | qwen3.5-35b-a3b | voyage3_test_nl_top_100_plus_gold | 0.9411 | 0.8573 | 1 |
 | qwen3.5-397b-a17b | voyage3_test_nl_top_100_plus_gold | 0.9247 | 0.8667 | 1 |
 | qwen3.5-9b | voyage3_test_nl_top_100_plus_gold | 0.8828 | 0.8183 | 1 |
+| qwen4-35b-a3b | voyage3_test_nl_top_100_plus_gold | 0.9674 | 0.9093 | 1 |

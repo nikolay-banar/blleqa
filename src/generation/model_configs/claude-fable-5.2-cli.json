@@ -1,0 +1,5 @@
+{
+    "name": "claude-fable-5-2",
+    "runner": "claude",
+    "usd_per_mtok": {"input": 8.00, "output": 40.00}
+}

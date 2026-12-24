@@ -1,0 +1,4 @@
+{
+    "name": "mistralai/mistral-small-2603",
+    "providers": ["mistral/zdr"]
+}

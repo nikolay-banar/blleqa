@@ -1,0 +1,4 @@
+{
+    "name": "mistralai/mistral-5-nano",
+    "providers": ["mistral/zdr"]
+}

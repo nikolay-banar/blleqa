@@ -1,0 +1,4 @@
+{
+    "name": "stepfun/step-3.7-flash",
+    "providers": ["stepfun/fp8"]
+}

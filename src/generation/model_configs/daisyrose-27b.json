@@ -1,0 +1,4 @@
+{
+    "name": "radixark/daisyrose-27b",
+    "providers": ["deepinfra/fp8"]
+}

@@ -1,0 +1,4 @@
+{
+    "name": "minimax/minimax-m3.1-flash",
+    "providers": ["parasail/fp8"]
+}

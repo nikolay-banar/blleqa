@@ -1,0 +1,4 @@
+{
+    "name": "ibm-granite/granite-4.2-8b",
+    "providers": ["coreweave/bf16"]
+}
