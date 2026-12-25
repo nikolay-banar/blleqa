@@ -101,7 +101,7 @@ footer{padding-block:32px}
 <p id="note" class="muted"></p>
 <section id="chart" hidden>
 <div class="chead"><div><h2>Quality against cost</h2><p class="muted">Up and to the left is better. Models on the Pareto line give the best quality for their price: no other model shown is both as cheap and as good.</p></div>
-<label for="metric">Quality measure<select id="metric"><option value="acc">Correctness</option><option value="faith">Faithfulness</option><option value="citr">Citation recall</option></select></label></div>
+<label for="metric">Quality measure<select id="metric"><option value="acc">Correctness</option><option value="faith">Faithfulness</option><option value="citr">Citation recall</option><option value="refm">Refusal macro F1</option></select></label></div>
 <div class="key"><span><i style="background:var(--open)"></i>Open weights</span><span><i style="background:var(--prop);border-radius:2px"></i>Proprietary</span><span><i class="dash"></i>Pareto line</span></div>
 <svg id="plot" role="img" aria-label="Scatter plot of model quality against generation cost. The table below has the same numbers."></svg>
 <div id="tip" hidden></div>
@@ -238,6 +238,7 @@ const C = {
   faith: ['RagasFaithCorrected', 'Faithfulness %', pct, 'How far the answer is supported by the articles it cites (RAGAS). A justified refusal counts as 100% and an unjustified one as 0%.'],
   citr: ['CitRec', 'Citation recall %', pct, 'Share of gold articles that the answer cites.'],
   reff: ['RefF1', 'Refusal F1 %', pct, 'Balance of refusal precision and recall.'],
+  refm: ['F1-macro', 'Refusal macro F1 %', pct, 'How well the model tells questions it should refuse from questions it should answer: the average of the F1 for refusing and the F1 for answering.'],
   cost: ['CostUSDNoCache', 'Cost', usd, 'Cost of generating the saved answers for the whole test set, in US dollars, at the prices charged when the model was run. Discounts for cached input are removed so that models can be compared. Excludes judge calls and failed attempts.'],
 };
 const VIEWS = {
@@ -261,11 +262,11 @@ const VIEWS = {
     ['RefPr', 'Refusal precision %', pct, 'Share of refusals that were justified.'],
     ['RefRec', 'Refusal recall %', pct, 'Share of questions with missing gold articles that the model refused.'],
     ['RefRate', 'Refusal rate %', pct, 'Share of all questions the model refused.'],
-    ['F1-macro', 'Macro F1 %', pct, 'Average of the F1 for refusing and the F1 for answering.'],
+    C.refm,
     ['NonRefRPr', 'Answering precision %', pct, 'Share of answered questions that should have been answered.'],
     ['NonRefRRec', 'Answering recall %', pct, 'Share of answerable questions that were answered.'],
     ['NonRefRF1', 'Answering F1 %', pct, 'Balance of answering precision and recall.']]},
-  cost: {label: 'Quality vs. cost', files: ['correctness', 'faithfulness', 'citation', 'cost'], cols: [C.acc, C.cost, C.faith, C.citr,
+  cost: {label: 'Quality vs. cost', files: FILES, cols: [C.acc, C.cost, C.faith, C.citr, C.refm,
     ['InputTokens', 'Input tokens', int, 'Prompt tokens over the whole test set, sources included.'],
     ['OutputTokens', 'Output tokens', int, 'Generated tokens as reported by the provider.'],
     ['ReasoningTokens', 'Reasoning tokens', int, 'Thinking tokens as reported by the provider. Providers count these differently.'],
@@ -315,7 +316,11 @@ async function draw() {
   }
   const setup = $('setup').value, hasGold = setup === 'only_gold' || setup === 'top_100_plus_gold';
 
-  const cols = view.cols.filter(c => !(state.view === 'overview' && c === C.reff && hasGold));
+  // Refusals are never justified when every gold article is given, so their scores mean nothing there.
+  const cols = view.cols.filter(c => !(state.view !== 'refusal' && (c === C.reff || c === C.refm) && hasGold));
+  const refm = $('metric').querySelector('[value=refm]');
+  refm.hidden = refm.disabled = hasGold;
+  if (hasGold && $('metric').value === 'refm') $('metric').value = 'acc';
   const models = {};
   for (const r of all) if (r.Setup === setup) Object.assign(models[r.Model] ??= {}, r);
   // Models whose values are all nan have not been evaluated yet.
