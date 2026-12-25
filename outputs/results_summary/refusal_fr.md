@@ -120,6 +120,7 @@
 | ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 0.071 | 0.5641 | 0.7273 | 0.1778 | 0.2857 | 0.7431 | 0.9727 | 0.8425 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.0774 | 0.4799 | 0 | 0 | 0 | 1 | 0.9226 | 0.9597 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.1097 | 0.471 | 0 | 0 | 0 | 1 | 0.8903 | 0.942 |
+| claude-opus-4.6-cli | voyage3_test_nl_top_100_plus_gold | 0.0516 | 0.4868 | 0 | 0 | 0 | 1 | 0.9484 | 0.9735 |
 | claude-opus-5-cli | voyage3_test_nl_top_100_plus_gold | 0.0452 | 0.4884 | 0 | 0 | 0 | 1 | 0.9548 | 0.9769 |
 | claude-opus-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.0387 | 0.4901 | 0 | 0 | 0 | 1 | 0.9613 | 0.9803 |
 | claude-opus-5.6-cli | voyage3_test_nl_top_100_plus_gold | 0.0452 | 0.4884 | 0 | 0 | 0 | 1 | 0.9548 | 0.9769 |
