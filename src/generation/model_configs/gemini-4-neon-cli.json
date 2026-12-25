@@ -1,0 +1,5 @@
+{
+    "name": "gemini-4-neon-medium",
+    "runner": "agy",
+    "usd_per_mtok": {"input": 3.00, "output": 15.00}
+}
