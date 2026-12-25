@@ -1,0 +1,5 @@
+{
+  "name": "gemini-helium-medium",
+  "runner": "agy",
+  "usd_per_mtok": {"input": 1.50, "output": 7.50}
+}

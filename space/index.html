@@ -109,7 +109,7 @@ footer{padding-block:32px}
 <div class="wrap" id="wrap" tabindex="0" role="region" aria-label="Results table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="key"><span>Shading, per column:</span><span>weakest</span><span class="ramp"></span><span>best</span></div>
 <p id="status" class="muted" role="status">Loading results…</p>
-<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. Models were run through its API, which also reported the token counts and the prices behind the costs. Models marked “via Claude Code” were run through Anthropic’s Claude Code command-line tool instead, so their results are not strictly comparable; their costs are the reported token counts at Anthropic’s API prices. For claude-opus-5-cli, Claude Code often needed an extra round per question, so its cost is higher than a direct API run would be. Costs are fixed at the time of the run and leave out cache discounts. Quantization is that of the OpenRouter providers used.</p>
+<p class="muted">Source: <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. Models were run through its API, which also reported the token counts and the prices behind the costs. Models marked “via Claude Code” were run through Anthropic’s Claude Code command-line tool instead, so their results are not strictly comparable; their costs are the reported token counts at Anthropic’s API prices. The same goes for models marked “via Antigravity”, which were run through Google’s Antigravity command-line tool, with costs at Google’s API prices. For claude-opus-5-cli, Claude Code often needed an extra round per question, so its cost is higher than a direct API run would be. Costs are fixed at the time of the run and leave out cache discounts. Quantization is that of the OpenRouter providers used.</p>
 <h2>What the columns mean</h2>
 <dl id="defs" class="defs"></dl>
 <h2>Cite bLLeQA</h2>
@@ -176,6 +176,8 @@ const MODELS = {
   'gemini-3-flash': ['Google'],
   'gemini-3.1-flash-lite': ['Google'],
   'gemini-3.1-pro': ['Google'],
+  'gemini-4-hydrogen-cli': ['Google', null, null, 'via Antigravity'],
+  'gemini-helium-cli': ['Google', null, null, 'via Antigravity'],
   'gemma-3-12b-it': ['Google', 'google/gemma-3-12b-it', 'bf16'],
   'gemma-3-27b-it': ['Google', 'google/gemma-3-27b-it', 'fp8'],
   'gemma-3-4b-it': ['Google', 'google/gemma-3-4b-it', 'bf16'],
