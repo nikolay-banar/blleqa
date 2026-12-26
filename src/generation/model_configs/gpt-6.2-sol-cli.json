@@ -1,0 +1,5 @@
+{
+    "name": "gpt-6.2-sol",
+    "runner": "codex",
+    "usd_per_mtok": {"input": 2.00, "output": 10.00}
+}
