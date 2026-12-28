@@ -1,5 +1,6 @@
 | Model | Setup | Answers | InputTokens | OutputTokens | ReasoningTokens | CostUSD | CostUSDNoCache |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| claude-fable-5.2-cli | voyage3_test_nl_only_gold | 155 | 674258 | 107277 | 10156 | 9.6851 | 9.6851 |
 | claude-haiku-4.5 | voyage3_test_nl_only_gold | 155 | 392516 | 759580 | 277187 | 4.1904 | 4.1904 |
 | claude-haiku-5.5-cli | voyage3_test_nl_only_gold | 155 | 730836 | 260461 | 170864 | 0.2033 | 0.2033 |
 | claude-opus-4.6-cli | voyage3_test_nl_only_gold | 155 | 545219 | 88853 | 21945 | 4.9474 | 4.9474 |
@@ -95,8 +96,14 @@
 | gpt-5-mini | voyage3_test_nl_top_100 | 155 | 5666254 | 281558 | 229568 | 1.9797 | 1.9797 |
 | gpt-5-nano | voyage3_test_nl_top_100 | 155 | 5666254 | 817397 | 770048 | 0.6103 | 0.6103 |
 | gpt-5.4 | voyage3_test_nl_top_100 | 155 | 5666254 | 189438 | 149493 | 6.4992 | 17.0072 |
+| gpt-5.6-luna-cli | voyage3_test_nl_top_100 | 155 | 6036017 | 52451 | 32304 | 1.2701 | 1.2701 |
+| gpt-5.6-terra-cli | voyage3_test_nl_top_100 | 155 | 6238036 | 38456 | 11207 | 12.9375 | 12.9375 |
 | gpt-6-luna-cli | voyage3_test_nl_top_100 | 155 | 6291457 | 18612 | 0 | 0.6385 | 0.6385 |
+| gpt-6-sol-cli | voyage3_test_nl_top_100 | 155 | 6291515 | 55128 | 36114 | 13.1343 | 13.1343 |
+| gpt-6.1-sol-cli | voyage3_test_nl_top_100 | 155 | 6291469 | 38364 | 11501 | 12.9666 | 12.9666 |
+| gpt-6.1-terra-cli | voyage3_test_nl_top_100 | 155 | 6291491 | 30172 | 3668 | 6.4424 | 6.4424 |
 | gpt-6.2-sol-cli | voyage3_test_nl_top_100 | 155 | 6307750 | 45916 | 5957 | 13.0747 | 13.0747 |
+| gpt-6.3-astra-cli | voyage3_test_nl_top_100 | 155 | 6304203 | 40663 | 187 | 52.0601 | 52.0601 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 155 | 5665944 | 119994 | 101561 | 0.3566 | 0.3566 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 155 | 5665944 | 185740 | 180199 | 0.1960 | 0.1960 |
 | hy4.1-flash | voyage3_test_nl_top_100 | 155 | 7382056 | 1439039 | 1339322 | 0.4334 | 0.4606 |
@@ -135,6 +142,7 @@
 | ripple-65b-preview | voyage3_test_nl_top_100 | 155 | 7424164 | 616526 | 541811 | 1.8171 | 1.8508 |
 | step-3.7-flash | voyage3_test_nl_top_100 | 155 | 6947995 | 518369 | 0 | 1.9674 | 1.9857 |
 | ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 155 | 6582596 | 326335 | 260444 | 0.6569 | 0.6569 |
+| claude-fable-5.2-cli | voyage3_test_nl_top_100_plus_gold | 155 | 10654696 | 175494 | 20848 | 92.2573 | 92.2573 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 7546830 | 611815 | 243180 | 10.6059 | 10.6059 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 12050280 | 497462 | 343049 | 2.3043 | 2.3043 |
 | claude-opus-4.6-cli | voyage3_test_nl_top_100_plus_gold | 155 | 7798874 | 152379 | 42303 | 42.8038 | 42.8038 |

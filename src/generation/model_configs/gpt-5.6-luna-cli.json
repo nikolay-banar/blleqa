@@ -1,0 +1,5 @@
+{
+    "name": "gpt-5.6-luna",
+    "runner": "codex",
+    "usd_per_mtok": {"input": 0.20, "output": 1.20}
+}

@@ -1,0 +1,5 @@
+{
+    "name": "gpt-5.6-terra",
+    "runner": "codex",
+    "usd_per_mtok": {"input": 2.00, "output": 12.00}
+}
