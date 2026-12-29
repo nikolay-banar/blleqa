@@ -18,6 +18,8 @@
 | gemini-3-flash | voyage3_test_nl_only_gold | 155 | 267024 | 295330 | 194107 | 1.0195 | 1.0195 |
 | gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 155 | 288724 | 94028 | 73278 | 0.2132 | 0.2132 |
 | gemini-3.1-pro | voyage3_test_nl_only_gold | 155 | 266163 | 143675 | 114936 | 2.2564 | 2.2564 |
+| gemini-4-neon-cli | voyage3_test_nl_only_gold | 155 | 1826573 | 462551 | 410095 | 12.4180 | 12.4180 |
+| gemini-helium-cli | voyage3_test_nl_only_gold | 155 | 2213376 | 297497 | 213587 | 5.5513 | 5.5513 |
 | gemma-3-12b-it | voyage3_test_nl_only_gold | 155 | 268419 | 27610 | 0 | 0.0143 | 0.0143 |
 | gemma-3-27b-it | voyage3_test_nl_only_gold | 155 | 268419 | 26052 | 0 | 0.0332 | 0.0332 |
 | gemma-3-4b-it | voyage3_test_nl_only_gold | 155 | 268419 | 34588 | 0 | 0.0135 | 0.0135 |
@@ -93,6 +95,8 @@
 | gpt-5.4 | voyage3_test_nl_top_100 | 155 | 5392217 | 198962 | 160450 | 6.3720 | 16.4650 |
 | gpt-5.6-luna-cli | voyage3_test_nl_top_100 | 155 | 5760515 | 51175 | 31685 | 1.2135 | 1.2135 |
 | gpt-6-luna-cli | voyage3_test_nl_top_100 | 155 | 6015975 | 17414 | 106 | 0.6103 | 0.6103 |
+| gpt-6.2-sol-cli | voyage3_test_nl_top_100 | 155 | 6032208 | 45462 | 5850 | 12.5190 | 12.5190 |
+| gpt-6.3-astra-cli | voyage3_test_nl_top_100 | 155 | 6028663 | 42394 | 144 | 49.9251 | 49.9251 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 155 | 5390390 | 109891 | 93303 | 0.7193 | 0.7193 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 155 | 5390390 | 190338 | 185589 | 0.1884 | 0.1884 |
 | hy4.1-flash | voyage3_test_nl_top_100 | 155 | 6310803 | 1366668 | 1279675 | 0.3835 | 0.4129 |
@@ -123,6 +127,7 @@
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 155 | 5658235 | 260581 | 114043 | 0.4333 | 0.4333 |
 | ripple-65b-preview | voyage3_test_nl_top_100 | 155 | 6267052 | 605730 | 566110 | 1.6094 | 1.6168 |
 | ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 155 | 5674665 | 346346 | 277087 | 0.5988 | 0.5988 |
+| claude-fable-5.2-cli | voyage3_test_nl_top_100_plus_gold | 155 | 8893951 | 151554 | 17980 | 77.2138 | 77.2138 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 155 | 6929937 | 649234 | 268576 | 10.1761 | 10.1761 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 155 | 8957754 | 455209 | 324065 | 1.4058 | 1.4058 |
 | claude-opus-4.6-cli | voyage3_test_nl_top_100_plus_gold | 155 | 7102957 | 149668 | 39714 | 39.2565 | 39.2565 |

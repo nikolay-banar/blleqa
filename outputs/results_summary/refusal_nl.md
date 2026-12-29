@@ -18,6 +18,8 @@
 | gemini-3-flash | voyage3_test_nl_only_gold | 0.1613 | 0.4561 | 0 | 0 | 0 | 1 | 0.8387 | 0.9123 |
 | gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 0.2065 | 0.4424 | 0 | 0 | 0 | 1 | 0.7935 | 0.8849 |
 | gemini-3.1-pro | voyage3_test_nl_only_gold | 0.1935 | 0.4464 | 0 | 0 | 0 | 1 | 0.8065 | 0.8929 |
+| gemini-4-neon-cli | voyage3_test_nl_only_gold | 0.271 | 0.4216 | 0 | 0 | 0 | 1 | 0.729 | 0.8433 |
+| gemini-helium-cli | voyage3_test_nl_only_gold | 0.2516 | 0.428 | 0 | 0 | 0 | 1 | 0.7484 | 0.8561 |
 | gemma-3-12b-it | voyage3_test_nl_only_gold | 0.0452 | 0.4884 | 0 | 0 | 0 | 1 | 0.9548 | 0.9769 |
 | gemma-3-27b-it | voyage3_test_nl_only_gold | 0.0968 | 0.4746 | 0 | 0 | 0 | 1 | 0.9032 | 0.9492 |
 | gemma-3-4b-it | voyage3_test_nl_only_gold | 0.1613 | 0.4561 | 0 | 0 | 0 | 1 | 0.8387 | 0.9123 |

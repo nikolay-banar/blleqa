@@ -18,6 +18,8 @@
 | gemini-3-flash | voyage3_test_nl_only_gold | 0.1871 | 0.4484 | 0 | 0 | 0 | 1 | 0.8129 | 0.8968 |
 | gemini-3.1-flash-lite | voyage3_test_nl_only_gold | 0.2 | 0.4444 | 0 | 0 | 0 | 1 | 0.8 | 0.8889 |
 | gemini-3.1-pro | voyage3_test_nl_only_gold | 0.2065 | 0.4424 | 0 | 0 | 0 | 1 | 0.7935 | 0.8849 |
+| gemini-4-neon-cli | voyage3_test_nl_only_gold | 0.271 | 0.4216 | 0 | 0 | 0 | 1 | 0.729 | 0.8433 |
+| gemini-helium-cli | voyage3_test_nl_only_gold | 0.2839 | 0.4173 | 0 | 0 | 0 | 1 | 0.7161 | 0.8346 |
 | gemma-3-12b-it | voyage3_test_nl_only_gold | 0.0065 | 0.4984 | 0 | 0 | 0 | 1 | 0.9935 | 0.9968 |
 | gemma-3-27b-it | voyage3_test_nl_only_gold | 0.1226 | 0.4674 | 0 | 0 | 0 | 1 | 0.8774 | 0.9347 |
 | gemma-3-4b-it | voyage3_test_nl_only_gold | 0.0839 | 0.4781 | 0 | 0 | 0 | 1 | 0.9161 | 0.9562 |
@@ -93,6 +95,8 @@
 | gpt-5.4 | voyage3_test_nl_top_100 | 0.2194 | 0.7027 | 0.6471 | 0.4889 | 0.557 | 0.8099 | 0.8909 | 0.8485 |
 | gpt-5.6-luna-cli | voyage3_test_nl_top_100 | 0.2452 | 0.6627 | 0.5526 | 0.4667 | 0.506 | 0.7949 | 0.8455 | 0.8194 |
 | gpt-6-luna-cli | voyage3_test_nl_top_100 | 0.3161 | 0.6946 | 0.551 | 0.6 | 0.5745 | 0.8302 | 0.8 | 0.8148 |
+| gpt-6.2-sol-cli | voyage3_test_nl_top_100 | 0.2194 | 0.7197 | 0.6765 | 0.5111 | 0.5823 | 0.8182 | 0.9 | 0.8571 |
+| gpt-6.3-astra-cli | voyage3_test_nl_top_100 | 0.2387 | 0.7347 | 0.6757 | 0.5556 | 0.6098 | 0.8305 | 0.8909 | 0.8596 |
 | gpt-oss-120b | voyage3_test_nl_top_100 | 0.1032 | 0.5204 | 0.4375 | 0.1556 | 0.2295 | 0.7266 | 0.9182 | 0.8112 |
 | gpt-oss-20b | voyage3_test_nl_top_100 | 0.1613 | 0.5018 | 0.32 | 0.1778 | 0.2286 | 0.7154 | 0.8455 | 0.775 |
 | hy4.1-flash | voyage3_test_nl_top_100 | 0.1097 | 0.6169 | 0.7059 | 0.2667 | 0.3871 | 0.7609 | 0.9545 | 0.8468 |
@@ -123,6 +127,7 @@
 | qwen4-35b-a3b | voyage3_test_nl_top_100 | 0.1032 | 0.6428 | 0.8125 | 0.2889 | 0.4262 | 0.7698 | 0.9727 | 0.8594 |
 | ripple-65b-preview | voyage3_test_nl_top_100 | 0.1355 | 0.5765 | 0.5238 | 0.2444 | 0.3333 | 0.7463 | 0.9091 | 0.8197 |
 | ternary-bonsai-2-27b | voyage3_test_nl_top_100 | 0.071 | 0.5641 | 0.7273 | 0.1778 | 0.2857 | 0.7431 | 0.9727 | 0.8425 |
+| claude-fable-5.2-cli | voyage3_test_nl_top_100_plus_gold | 0.071 | 0.4816 | 0 | 0 | 0 | 1 | 0.929 | 0.9632 |
 | claude-haiku-4.5 | voyage3_test_nl_top_100_plus_gold | 0.0774 | 0.4799 | 0 | 0 | 0 | 1 | 0.9226 | 0.9597 |
 | claude-haiku-5.5-cli | voyage3_test_nl_top_100_plus_gold | 0.1097 | 0.471 | 0 | 0 | 0 | 1 | 0.8903 | 0.942 |
 | claude-opus-4.6-cli | voyage3_test_nl_top_100_plus_gold | 0.0516 | 0.4868 | 0 | 0 | 0 | 1 | 0.9484 | 0.9735 |
